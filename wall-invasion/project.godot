@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="wall invasion"
-config/features=PackedStringArray("4.3", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
