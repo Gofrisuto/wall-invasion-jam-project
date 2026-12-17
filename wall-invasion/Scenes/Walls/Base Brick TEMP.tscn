@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c2o77ejj7a4bn"]
+
+[ext_resource type="Texture2D" uid="uid://cxh07hwqemcof" path="res://Assets/Sprites/brick 1.png" id="1_2pqko"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2pqko"]
+texture = ExtResource("1_2pqko")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_op2u0"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_2pqko")
+
+[node name="TileMap" type="TileMap" unique_id=1225173214]
+tile_set = SubResource("TileSet_op2u0")
+format = 2
+layer_0/tile_data = PackedInt32Array(65534, 0, 0, 65535, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0)
