@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://basw6jiy45ksh"]
+
+[sub_resource type="Gradient" id="Gradient_05jil"]
+colors = PackedColorArray(0, 1, 0, 1, 0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_itgfh"]
+gradient = SubResource("Gradient_05jil")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6rc5i"]
+size = Vector2(64, 64)
+
+[node name="BounceWall" type="StaticBody2D" groups=["bounceWall"]]
+scale = Vector2(0.1, 1)
+collision_layer = 4
+collision_mask = 11
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_itgfh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_6rc5i")

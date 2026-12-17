@@ -1,6 +1,33 @@
-[gd_scene load_steps=2 format=3 uid="uid://cu1dvoe1rtbvr"]
+[gd_scene load_steps=5 format=3 uid="uid://cu1dvoe1rtbvr"]
 
 [ext_resource type="Script" path="res://Scripts/rocket.gd" id="1_lkl1p"]
+[ext_resource type="Texture2D" uid="uid://chyt25mk2nfjo" path="res://Assets/Sprites/rocket_placeholder.png" id="2_v7om7"]
 
-[node name="Rocket" type="StaticBody2D"]
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_o1rvu"]
+b = Vector2(57, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_amwhx"]
+radius = 8.0
+height = 64.0
+
+[node name="Rocket" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 13
+gravity_scale = 0.0
 script = ExtResource("1_lkl1p")
+speed = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_v7om7")
+
+[node name="WallCollision" type="CollisionShape2D" parent="."]
+position = Vector2(-25, 0)
+shape = SubResource("SegmentShape2D_o1rvu")
+
+[node name="HitScan" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 24
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitScan"]
+rotation = -1.57079
+shape = SubResource("CapsuleShape2D_amwhx")
