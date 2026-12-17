@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cu1dvoe1rtbvr"]
+
+[ext_resource type="Script" path="res://Scripts/rocket.gd" id="1_lkl1p"]
+
+[node name="Rocket" type="StaticBody2D"]
+script = ExtResource("1_lkl1p")
