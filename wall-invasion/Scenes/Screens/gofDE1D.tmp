@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyn26mq8bs0j7"]
+
+[ext_resource type="PackedScene" uid="uid://cu1dvoe1rtbvr" path="res://Scenes/Entities/rocket.tscn" id="1_mmfl2"]
+[ext_resource type="PackedScene" uid="uid://basw6jiy45ksh" path="res://Scenes/Entities/bounce_wall.tscn" id="2_57228"]
+
+[node name="GofriTestScene" type="Node2D"]
+
+[node name="Rocket" parent="." instance=ExtResource("1_mmfl2")]
+speed = 100
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="BounceWall" parent="." instance=ExtResource("2_57228")]
+position = Vector2(170, 0)
+rotation = 0.785398

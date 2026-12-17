@@ -1,3 +1,43 @@
-[gd_scene format=3 uid="uid://dyn26mq8bs0j7"]
+[gd_scene load_steps=3 format=3 uid="uid://dyn26mq8bs0j7"]
 
-[node name="GofriTestScene" type="Node2D" unique_id=411519900]
+[ext_resource type="PackedScene" uid="uid://cu1dvoe1rtbvr" path="res://Scenes/Entities/rocket.tscn" id="1_mmfl2"]
+[ext_resource type="PackedScene" uid="uid://basw6jiy45ksh" path="res://Scenes/Entities/bounce_wall.tscn" id="2_57228"]
+
+[node name="GofriTestScene" type="Node2D"]
+
+[node name="Rocket" parent="." instance=ExtResource("1_mmfl2")]
+speed = 200
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="BounceWall" parent="." instance=ExtResource("2_57228")]
+position = Vector2(170, 0)
+rotation = 0.785398
+
+[node name="BounceWall2" parent="." instance=ExtResource("2_57228")]
+position = Vector2(170, -231)
+rotation = -0.785398
+
+[node name="BounceWall3" parent="." instance=ExtResource("2_57228")]
+position = Vector2(-531, -231)
+rotation = 0.785398
+
+[node name="BounceWall4" parent="." instance=ExtResource("2_57228")]
+position = Vector2(-531, -133)
+rotation = -0.785398
+
+[node name="BounceWall5" parent="." instance=ExtResource("2_57228")]
+position = Vector2(-342, -133)
+rotation = -0.785398
+
+[node name="BounceWall6" parent="." instance=ExtResource("2_57228")]
+position = Vector2(-342, 154)
+rotation = -0.785398
+
+[node name="BounceWall7" parent="." instance=ExtResource("2_57228")]
+position = Vector2(-150, 154)
+rotation = 0.785398
+
+[node name="BounceWall8" parent="." instance=ExtResource("2_57228")]
+position = Vector2(-150, 1.52588e-05)
+rotation = 0.785398
