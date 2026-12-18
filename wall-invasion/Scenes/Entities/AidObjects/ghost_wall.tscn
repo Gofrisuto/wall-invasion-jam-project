@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://connf6hgycac1"]
+[gd_scene format=3 uid="uid://connf6hgycac1"]
 
-[ext_resource type="Script" path="res://Scripts/ghost_wall.gd" id="1_o5aa1"]
+[ext_resource type="Script" uid="uid://dqmfyaonmpts2" path="res://Scripts/ghost_wall.gd" id="1_o5aa1"]
 
 [sub_resource type="Gradient" id="Gradient_1g83h"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -12,19 +12,19 @@ fill_from = Vector2(0, 0.0176211)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmq1h"]
 size = Vector2(64, 64)
 
-[node name="GhostWall" type="Area2D"]
+[node name="GhostWall" type="Area2D" unique_id=512210487]
 scale = Vector2(0.05, 0.5)
 collision_layer = 0
 collision_mask = 15
 script = ExtResource("1_o5aa1")
 rotate_per_scroll = 15.0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1279574503]
 modulate = Color(1, 1, 1, 0.588235)
 z_index = 955
 texture = SubResource("GradientTexture2D_bvyrm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1113190481]
 shape = SubResource("RectangleShape2D_mmq1h")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
