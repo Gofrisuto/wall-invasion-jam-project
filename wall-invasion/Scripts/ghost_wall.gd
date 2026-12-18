@@ -46,6 +46,6 @@ func press_rotation() -> void:
 
 func placed_wall() -> StaticBody2D:
 	var bounce_wall = bounce_wall_scene.instantiate() as StaticBody2D
-	bounce_wall.position = position
-	bounce_wall.rotation = rotation
+	bounce_wall.global_position = global_position
+	bounce_wall.global_rotation = global_rotation
 	return bounce_wall
