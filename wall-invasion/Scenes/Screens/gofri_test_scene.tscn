@@ -1,43 +1,50 @@
-[gd_scene load_steps=3 format=3 uid="uid://dyn26mq8bs0j7"]
+[gd_scene load_steps=5 format=3 uid="uid://dyn26mq8bs0j7"]
 
+[ext_resource type="Script" path="res://Scripts/level.gd" id="1_dhuqy"]
 [ext_resource type="PackedScene" uid="uid://cu1dvoe1rtbvr" path="res://Scenes/Entities/rocket.tscn" id="1_mmfl2"]
-[ext_resource type="PackedScene" uid="uid://basw6jiy45ksh" path="res://Scenes/Entities/bounce_wall.tscn" id="2_57228"]
+[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="2_57228"]
+[ext_resource type="PackedScene" uid="uid://b80rem5wdipxp" path="res://Scenes/Entities/AidObjects/wall_placer.tscn" id="3_ind63"]
 
 [node name="GofriTestScene" type="Node2D"]
+script = ExtResource("1_dhuqy")
 
 [node name="Rocket" parent="." instance=ExtResource("1_mmfl2")]
-speed = 200
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
 
 [node name="BounceWall" parent="." instance=ExtResource("2_57228")]
 position = Vector2(170, 0)
 rotation = 0.785398
 
 [node name="BounceWall2" parent="." instance=ExtResource("2_57228")]
-position = Vector2(170, -231)
+position = Vector2(170, -117)
 rotation = -0.785398
 
 [node name="BounceWall3" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-531, -231)
+position = Vector2(-237, -117)
 rotation = 0.785398
 
 [node name="BounceWall4" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-531, -133)
+position = Vector2(-237, -43)
 rotation = -0.785398
 
 [node name="BounceWall5" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-342, -133)
+position = Vector2(-164, -43)
 rotation = -0.785398
 
 [node name="BounceWall6" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-342, 154)
+position = Vector2(-164, 111)
 rotation = -0.785398
 
 [node name="BounceWall7" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-150, 154)
+position = Vector2(-93, 111)
 rotation = 0.785398
 
 [node name="BounceWall8" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-150, 1.52588e-05)
+position = Vector2(-93, 1.86563e-05)
 rotation = 0.785398
+
+[node name="WallPlacer" parent="." instance=ExtResource("3_ind63")]
+
+[node name="BounceWallContainer" type="Node2D" parent="." groups=["bounceWallContainer"]]
