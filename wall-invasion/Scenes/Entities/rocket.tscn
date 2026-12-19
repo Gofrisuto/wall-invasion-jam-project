@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cu1dvoe1rtbvr"]
 
 [ext_resource type="Script" uid="uid://l7sfu36k72nm" path="res://Scripts/rocket.gd" id="1_lkl1p"]
-[ext_resource type="Texture2D" uid="uid://chyt25mk2nfjo" path="res://Assets/Sprites/Old Sprites/rocket_placeholder.png" id="2_v7om7"]
+[ext_resource type="Texture2D" uid="uid://chyt25mk2nfjo" path="res://Assets/Sprites/rocket_placeholder.png" id="2_v7om7"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_o1rvu"]
 b = Vector2(57, 0)
@@ -10,24 +10,24 @@ b = Vector2(57, 0)
 radius = 8.0
 height = 64.0
 
-[node name="Rocket" type="RigidBody2D" unique_id=1139116625]
+[node name="Rocket" type="RigidBody2D" unique_id=1230149646]
 collision_layer = 2
 collision_mask = 13
 gravity_scale = 0.0
 script = ExtResource("1_lkl1p")
 speed = 100
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244378868]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=525878250]
 texture = ExtResource("2_v7om7")
 
-[node name="WallCollision" type="CollisionShape2D" parent="." unique_id=1407012764]
+[node name="WallCollision" type="CollisionShape2D" parent="." unique_id=1483744015]
 position = Vector2(-25, 0)
 shape = SubResource("SegmentShape2D_o1rvu")
 
-[node name="HitScan" type="Area2D" parent="." unique_id=944655338]
+[node name="HitScan" type="Area2D" parent="." unique_id=1983948520]
 collision_layer = 2
 collision_mask = 24
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitScan" unique_id=1474241938]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitScan" unique_id=1802926139]
 rotation = -1.57079
 shape = SubResource("CapsuleShape2D_amwhx")

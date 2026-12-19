@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://c4m2jk1t6l4ra" path="res://character_body_2d.gd" id="1_ggi1o"]
 [ext_resource type="Texture2D" uid="uid://2cg2u2b7neud" path="res://Assets/Sprites/Rat Sprite Sheet.png" id="2_npuid"]
+[ext_resource type="PackedScene" uid="uid://b80rem5wdipxp" path="res://Scenes/Entities/AidObjects/wall_placer.tscn" id="3_cy18v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eur2n"]
+size = Vector2(15, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npuid"]
+size = Vector2(19, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cy18v"]
+size = Vector2(17, 10)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7jh0y"]
 atlas = ExtResource("2_npuid")
@@ -167,25 +177,34 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eur2n"]
-size = Vector2(15, 10)
-
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1064230018]
+[node name="CreatureRat" type="CharacterBody2D" unique_id=1064230018 node_paths=PackedStringArray("ground_hitbox", "jump_hitbox", "jump_mid_hitbox")]
 collision_mask = 30
 script = ExtResource("1_ggi1o")
+speed = 300
+jump_force = 500
+jump_release_ratio = 4
+ground_hitbox = NodePath("GroundCollision")
+jump_hitbox = NodePath("JumpCollision")
+jump_mid_hitbox = NodePath("JumpMidCollision")
+max_cayote_time = 0.2
+
+[node name="GroundCollision" type="CollisionShape2D" parent="." unique_id=841813364]
+position = Vector2(-1.5, 10)
+shape = SubResource("RectangleShape2D_eur2n")
+
+[node name="JumpCollision" type="CollisionShape2D" parent="." unique_id=777695664]
+position = Vector2(-1.5, 4.5)
+shape = SubResource("RectangleShape2D_npuid")
+disabled = true
+
+[node name="JumpMidCollision" type="CollisionShape2D" parent="." unique_id=190615374]
+position = Vector2(-0.5, 3)
+shape = SubResource("RectangleShape2D_cy18v")
+disabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=505067102]
 z_index = 1
 sprite_frames = SubResource("SpriteFrames_tncfr")
-animation = &"Middle of Jump"
-frame_progress = 0.2650895
+animation = &"Walk"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1278685244]
-position = Vector2(-1.5, 10)
-shape = SubResource("RectangleShape2D_eur2n")
-
-[node name="Timer" type="Timer" parent="." unique_id=205995033]
-wait_time = 0.6
-one_shot = true
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="WallPlacer" parent="." unique_id=1223047489 instance=ExtResource("3_cy18v")]

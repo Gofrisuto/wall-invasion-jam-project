@@ -1,50 +1,42 @@
-[gd_scene load_steps=5 format=3 uid="uid://dyn26mq8bs0j7"]
+[gd_scene format=4 uid="uid://dyn26mq8bs0j7"]
 
-[ext_resource type="Script" path="res://Scripts/level.gd" id="1_dhuqy"]
+[ext_resource type="Script" uid="uid://d4joqemh774vf" path="res://Scripts/level.gd" id="1_dhuqy"]
 [ext_resource type="PackedScene" uid="uid://cu1dvoe1rtbvr" path="res://Scenes/Entities/rocket.tscn" id="1_mmfl2"]
-[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="2_57228"]
-[ext_resource type="PackedScene" uid="uid://b80rem5wdipxp" path="res://Scenes/Entities/AidObjects/wall_placer.tscn" id="3_ind63"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://Scenes/Entities/Creature's rat.tscn" id="2_2taxj"]
+[ext_resource type="Texture2D" uid="uid://d3cupfjvhrcvp" path="res://Assets/Sprites/Large Brick Map.png" id="4_mnvwe"]
 
-[node name="GofriTestScene" type="Node2D"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2taxj"]
+texture = ExtResource("4_mnvwe")
+separation = Vector2i(32, 32)
+texture_region_size = Vector2i(128, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -32, 64, -32, 64, 32, -64, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -32, 64, -32, 64, 32, -64, 32)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -32, 64, -32, 64, 32, -64, 32)
+
+[sub_resource type="TileSet" id="TileSet_x8twt"]
+physics_layer_0/collision_layer = 8
+physics_layer_0/collision_mask = 23
+sources/0 = SubResource("TileSetAtlasSource_2taxj")
+
+[node name="GofriTestScene" type="Node2D" unique_id=1686406692]
 script = ExtResource("1_dhuqy")
 
-[node name="Rocket" parent="." instance=ExtResource("1_mmfl2")]
+[node name="CharacterBody2D" parent="." unique_id=1064230018 instance=ExtResource("2_2taxj")]
+position = Vector2(-124, 16)
+jump_release_ratio = 2
 
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(2, 2)
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1804030672]
+zoom = Vector2(2.5, 2.5)
 
-[node name="BounceWall" parent="." instance=ExtResource("2_57228")]
-position = Vector2(170, 0)
-rotation = 0.785398
+[node name="Rocket" parent="." unique_id=329905123 instance=ExtResource("1_mmfl2")]
+position = Vector2(-187, -40)
+speed = 50
 
-[node name="BounceWall2" parent="." instance=ExtResource("2_57228")]
-position = Vector2(170, -117)
-rotation = -0.785398
+[node name="BounceWallContainer" type="Node2D" parent="." unique_id=1510579077 groups=["bounceWallContainer"]]
 
-[node name="BounceWall3" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-237, -117)
-rotation = 0.785398
-
-[node name="BounceWall4" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-237, -43)
-rotation = -0.785398
-
-[node name="BounceWall5" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-164, -43)
-rotation = -0.785398
-
-[node name="BounceWall6" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-164, 111)
-rotation = -0.785398
-
-[node name="BounceWall7" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-93, 111)
-rotation = 0.785398
-
-[node name="BounceWall8" parent="." instance=ExtResource("2_57228")]
-position = Vector2(-93, 1.86563e-05)
-rotation = 0.785398
-
-[node name="WallPlacer" parent="." instance=ExtResource("3_ind63")]
-
-[node name="BounceWallContainer" type="Node2D" parent="." groups=["bounceWallContainer"]]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=113100259]
+tile_map_data = PackedByteArray("AADy/wUAAAAAAAAAAAD6/wUAAAABAAAAAAACAAUAAAAAAAEAAAADAAEAAAAAAAEAAAD5//r/AAABAAAAAADx//f/AAAAAAEAAADq/wMAAAAAAAEAAADt////AAAAAAEAAADl////AAAAAAEAAADs//v/AAAAAAAAAADp//f/AAABAAAAAADt//P/AAAAAAEAAADp/+//AAAAAAEAAADv/+3/AAAAAAEAAFAKAAUAAAAAAAEAAAAMAAEAAAAAAAEAAAANAPv/AAAAAAEAAGAPAPX/AAAAAAEAAAADAPX/AAAAAAAAAAD7//H/AAABAAAAAAADAPH/AAAAAAEAAAD1/+r/AAAAAAEAAAD9/+r/AAAAAAEAAAAFAOr/AAAAAAEAAAANAOr/AAAAAAEAAAAPAPH/AAABAAAAAAA=")
+tile_set = SubResource("TileSet_x8twt")
