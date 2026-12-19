@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dp5qogdmv3uvh"]
+
+[ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="1_g1wnx"]
+[ext_resource type="PackedScene" uid="uid://ckc47g814urug" path="res://Scenes/Screens/UI/Button.tscn" id="2_g1wnx"]
+[ext_resource type="Texture2D" uid="uid://bl8f046rfcef8" path="res://Assets/Sprites/UI Sprites/Rocket Rat.png" id="3_qjqct"]
+[ext_resource type="Texture2D" uid="uid://dqbg8pigkywpc" path="res://Assets/Sprites/UI Sprites/Cat Alien beeeg.png" id="4_msga3"]
+
+[node name="Control" type="Control" unique_id=1465886646]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_g1wnx")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1857216184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1458981555]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Title Screen" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=363934874]
+layout_mode = 2
+theme_type_variation = &"TITLESCREEN"
+bbcode_enabled = true
+text = "Rat Pun"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Level Select" parent="PanelContainer/VBoxContainer" unique_id=1524563593 instance=ExtResource("2_g1wnx")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Options" parent="PanelContainer/VBoxContainer" unique_id=1903871471 instance=ExtResource("2_g1wnx")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Options"
+
+[node name="Controls" parent="PanelContainer/VBoxContainer" unique_id=1239094331 instance=ExtResource("2_g1wnx")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Controls"
+
+[node name="Exit" parent="PanelContainer/VBoxContainer" unique_id=2087607798 instance=ExtResource("2_g1wnx")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Exit"
+
+[node name="RocketRat" type="Sprite2D" parent="." unique_id=372230416]
+position = Vector2(905.00006, 238.99995)
+scale = Vector2(2.5795455, 2.673913)
+texture = ExtResource("3_qjqct")
+
+[node name="CatAlienBeeeg" type="Sprite2D" parent="." unique_id=2143269201]
+position = Vector2(572, 474)
+texture = ExtResource("4_msga3")
+
+[node name="CatAlienBeeeg2" type="Sprite2D" parent="." unique_id=1938708546]
+position = Vector2(678, 445)
+texture = ExtResource("4_msga3")
+
+[node name="CatAlienBeeeg3" type="Sprite2D" parent="." unique_id=2004311398]
+position = Vector2(666, 164)
+scale = Vector2(2.7931035, 2.910959)
+texture = ExtResource("4_msga3")
+
+[node name="CatAlienBeeeg4" type="Sprite2D" parent="." unique_id=101657084]
+position = Vector2(593, 349)
+texture = ExtResource("4_msga3")
