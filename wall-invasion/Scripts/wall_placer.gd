@@ -5,8 +5,8 @@ extends Node2D
 @export var filled: bool
 @export var edge_size: float
 
-var ghost_direction: Vector2
 var mouse_position: Vector2
+var mouse_direction: Vector2
 var max_ghost_position: Vector2
 
 var bounce_wall_container: Node2D
@@ -17,7 +17,7 @@ var walls: int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	bounce_wall_container = get_tree().get_first_node_in_group("bounceWallContainer")
-	walls = $".".owner.walls
+	walls = $"..".walls
 	
 	if bounce_wall_container == null:
 		print("ERROR: no bounce wall container in scene")
@@ -27,10 +27,13 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	mouse_position = get_global_mouse_position()
-	ghost_direction = mouse_position - global_position
-	max_ghost_position = ghost_direction.limit_length(radius)
+	mouse_direction = mouse_position - global_position
+	max_ghost_position = mouse_direction.normalized() * radius
 	
-	$GhostWall.global_position = max_ghost_position
+	if mouse_direction.length_squared() > radius * radius:
+		$GhostWall.position = max_ghost_position
+	else:
+		$GhostWall.position = mouse_direction
 	
 	can_place_wall = Input.is_action_just_pressed("place_wall") and $GhostWall.correct_place
 	
