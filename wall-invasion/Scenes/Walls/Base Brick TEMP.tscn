@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2o77ejj7a4bn"]
 
-[ext_resource type="Texture2D" uid="uid://cxh07hwqemcof" path="res://Assets/Sprites/brick 1.png" id="1_2pqko"]
+[ext_resource type="Texture2D" uid="uid://cxh07hwqemcof" path="res://Assets/Sprites/Old Sprites/brick 1.png" id="1_2pqko"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2pqko"]
 texture = ExtResource("1_2pqko")

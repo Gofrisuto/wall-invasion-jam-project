@@ -1,0 +1,68 @@
+[gd_resource type="Theme" format=3 uid="uid://bcb3gt2ext3fh"]
+
+[ext_resource type="FontFile" uid="uid://uhlmggq40v55" path="res://Scenes/Screens/UI/novem___.ttf" id="1_74n68"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74n68"]
+bg_color = Color(1, 0.70980394, 0.4392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4afxw"]
+bg_color = Color(0.7372549, 0.13333334, 0.13333334, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.49411765, 0.49411765, 0.56078434, 1)
+
+[sub_resource type="DPITexture" id="DPITexture_74n68"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jus6y"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 1
+
+[resource]
+default_font = ExtResource("1_74n68")
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 32
+Button/styles/pressed = SubResource("StyleBoxFlat_74n68")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_4afxw")
+TITLESCREEN/base_type = &"RichTextLabel"
+TITLESCREEN/colors/default_color = Color(0, 0, 0, 1)
+TITLESCREEN/colors/font_outline_color = Color(0, 0, 0, 1)
+TITLESCREEN/colors/font_selected_color = Color(0, 0, 0, 1)
+TITLESCREEN/colors/font_shadow_color = Color(0, 0, 0, 1)
+TITLESCREEN/colors/selection_color = Color(0, 0, 0, 1)
+TITLESCREEN/colors/table_border = Color(0.7372549, 0.13333334, 0.13333334, 1)
+TITLESCREEN/colors/table_even_row_bg = Color(0, 0, 0, 1)
+TITLESCREEN/colors/table_odd_row_bg = Color(0, 0, 0, 1)
+TITLESCREEN/constants/line_separation = 0
+TITLESCREEN/constants/outline_size = 0
+TITLESCREEN/constants/paragraph_separation = 0
+TITLESCREEN/constants/shadow_offset_x = 0
+TITLESCREEN/constants/shadow_offset_y = 0
+TITLESCREEN/constants/shadow_outline_size = 0
+TITLESCREEN/constants/strikethrough_alpha = 0
+TITLESCREEN/constants/table_h_separation = 0
+TITLESCREEN/constants/table_v_separation = 0
+TITLESCREEN/constants/text_highlight_h_padding = 0
+TITLESCREEN/constants/text_highlight_v_padding = 0
+TITLESCREEN/constants/underline_alpha = 0
+TITLESCREEN/font_sizes/bold_font_size = 16
+TITLESCREEN/font_sizes/bold_italics_font_size = 16
+TITLESCREEN/font_sizes/italics_font_size = 16
+TITLESCREEN/font_sizes/mono_font_size = 16
+TITLESCREEN/font_sizes/normal_font_size = 128
+TITLESCREEN/icons/horizontal_rule = SubResource("DPITexture_74n68")
+TITLESCREEN/styles/normal = SubResource("StyleBoxFlat_jus6y")
+VBoxContainer/constants/separation = 4
