@@ -1,10 +1,12 @@
 extends Area2D
 
-var correct_place := true
 @export var bounce_wall_scene: PackedScene
 @export var rotate_at_all := true
 @export var scroll_rotate: bool
 @export var rotate_per_scroll: float
+
+var correct_place := true
+var overlapping_walls: Array[Node2D]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,6 +21,8 @@ func _process(_delta: float) -> void:
 			scroll_rotation()
 		else:
 			press_rotation()
+	
+	overlapping_walls = $BounceWallChecker.get_overlapping_bodies()
 
 
 func _on_body_entered(_body: Node2D) -> void:
@@ -33,10 +37,10 @@ func _on_body_exited(_body: Node2D) -> void:
 
 func scroll_rotation() -> void:
 	if Input.is_action_just_pressed("scroll_rotate_right"):
-		rotate(deg_to_rad(rotate_per_scroll))
+		rotate(-deg_to_rad(rotate_per_scroll))
 	
 	if Input.is_action_just_pressed("scroll_rotate_left"):
-		rotate(-deg_to_rad(rotate_per_scroll))
+		rotate(deg_to_rad(rotate_per_scroll))
 
 
 func press_rotation() -> void:
