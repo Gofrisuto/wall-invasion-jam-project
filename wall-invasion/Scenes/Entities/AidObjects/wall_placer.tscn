@@ -2,18 +2,19 @@
 
 [ext_resource type="Script" uid="uid://dioj0sj2jgfni" path="res://Scripts/wall_placer.gd" id="1_j1553"]
 [ext_resource type="PackedScene" uid="uid://connf6hgycac1" path="res://Scenes/Entities/AidObjects/ghost_wall.tscn" id="2_jmsa6"]
-[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="3_2w2a4"]
 [ext_resource type="Script" uid="uid://bs6cth2v7fm58" path="res://Scripts/circle.gd" id="3_ntt5t"]
 
 [node name="WallPlacer" type="Node2D" unique_id=1429122691]
+visible = false
 script = ExtResource("1_j1553")
 radius = 100.0
 circle_color = Color(0, 1, 1, 0.501961)
 edge_size = 3.0
 
 [node name="GhostWall" parent="." unique_id=1468124663 instance=ExtResource("2_jmsa6")]
-bounce_wall_scene = ExtResource("3_2w2a4")
+scroll_rotate = true
+rotate_per_scroll = 45.0
 
-[node name="Node2D" type="Node2D" parent="." unique_id=2099858082]
+[node name="Circle" type="Node2D" parent="." unique_id=2099858082]
 z_index = -1135
 script = ExtResource("3_ntt5t")

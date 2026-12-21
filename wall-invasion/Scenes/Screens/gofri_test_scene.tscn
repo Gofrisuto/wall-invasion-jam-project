@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cu1dvoe1rtbvr" path="res://Scenes/Entities/rocket.tscn" id="1_mmfl2"]
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://Scenes/Entities/Creature's rat.tscn" id="2_2taxj"]
 [ext_resource type="Texture2D" uid="uid://d3cupfjvhrcvp" path="res://Assets/Sprites/Large Brick Map.png" id="4_mnvwe"]
+[ext_resource type="Texture2D" uid="uid://cxh07hwqemcof" path="res://Assets/Sprites/brick 1.png" id="5_mnvwe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2taxj"]
 texture = ExtResource("4_mnvwe")
@@ -16,27 +17,55 @@ texture_region_size = Vector2i(128, 64)
 0:1/0 = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -32, 64, -32, 64, 32, -64, 32)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mnvwe"]
+texture = ExtResource("5_mnvwe")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
 [sub_resource type="TileSet" id="TileSet_x8twt"]
 physics_layer_0/collision_layer = 8
 physics_layer_0/collision_mask = 23
 sources/0 = SubResource("TileSetAtlasSource_2taxj")
+sources/1 = SubResource("TileSetAtlasSource_mnvwe")
 
-[node name="GofriTestScene" type="Node2D" unique_id=1686406692]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mnvwe"]
+size = Vector2(20, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3lef"]
+size = Vector2(20, 111)
+
+[node name="GofriTestScene" type="Node2D" unique_id=1686406692 node_paths=PackedStringArray("start")]
 script = ExtResource("1_dhuqy")
+start = NodePath("Start")
 
-[node name="CharacterBody2D" parent="." unique_id=1064230018 instance=ExtResource("2_2taxj")]
-position = Vector2(-124, 16)
-jump_release_ratio = 2
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1804030672]
-zoom = Vector2(2.5, 2.5)
+[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("2_2taxj")]
+walls = 4
+bounce_wall_container = NodePath("../BounceWallContainer")
 
 [node name="Rocket" parent="." unique_id=329905123 instance=ExtResource("1_mmfl2")]
-position = Vector2(-187, -40)
+position = Vector2(-194, 77)
 speed = 50
 
-[node name="BounceWallContainer" type="Node2D" parent="." unique_id=1510579077 groups=["bounceWallContainer"]]
+[node name="BounceWallContainer" type="Node2D" parent="." unique_id=1510579077]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=113100259]
-tile_map_data = PackedByteArray("AADy/wUAAAAAAAAAAAD6/wUAAAABAAAAAAACAAUAAAAAAAEAAAADAAEAAAAAAAEAAAD5//r/AAABAAAAAADx//f/AAAAAAEAAADq/wMAAAAAAAEAAADt////AAAAAAEAAADl////AAAAAAEAAADs//v/AAAAAAAAAADp//f/AAABAAAAAADt//P/AAAAAAEAAADp/+//AAAAAAEAAADv/+3/AAAAAAEAAFAKAAUAAAAAAAEAAAAMAAEAAAAAAAEAAAANAPv/AAAAAAEAAGAPAPX/AAAAAAEAAAADAPX/AAAAAAAAAAD7//H/AAABAAAAAAADAPH/AAAAAAEAAAD1/+r/AAAAAAEAAAD9/+r/AAAAAAEAAAAFAOr/AAAAAAEAAAANAOr/AAAAAAEAAAAPAPH/AAABAAAAAAA=")
+tile_map_data = PackedByteArray("AAD0/wsAAQAAAAAAAAD2/wsAAAAAAAEAAAD+/wsAAAAAAAEAAAAGAAsAAAABAAAAAADu/wsAAAABAAAAAADt/wQAAAAAAAEAAAD1//T/AAAAAAEAADDt//T/AAAAAAEAADD9//T/AAAAAAAAAAAFAPT/AAABAAAAAAANAPT/AAAAAAEAAADs//7/AAABAAAAAFDr//j/AAAAAAEAADD1//7/AQAAAAAAAAD3//7/AQAAAAAAAAD5//7/AQAAAAAAAAD7//7/AQAAAAAAAAAOAAsAAAAAAAEAAAADAAUAAAAAAAEAAFADAAEAAAAAAAEAAFARAPr/AAAAAAEAAFATAAAAAAAAAAEAADA=")
 tile_set = SubResource("TileSet_x8twt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1804030672]
+zoom = Vector2(2, 2)
+
+[node name="Start" type="Node2D" parent="." unique_id=1438489699]
+position = Vector2(-259, 129)
+
+[node name="Edges" type="StaticBody2D" parent="." unique_id=1002877655]
+collision_layer = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges" unique_id=325445199]
+position = Vector2(-298, 128)
+shape = SubResource("RectangleShape2D_mnvwe")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Edges" unique_id=493978401]
+position = Vector2(298, 95.5)
+shape = SubResource("RectangleShape2D_e3lef")
