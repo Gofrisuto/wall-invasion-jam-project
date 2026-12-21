@@ -80,7 +80,7 @@ func move() -> void:
 	if direction:
 		velocity.x = direction * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, set_speed)
+		velocity.x = move_toward(velocity.x, 0, speed)
 	move_and_slide()
 
 
