@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c18bpsc4j2iqg"]
+
+[ext_resource type="PackedScene" uid="uid://fc61hvke56s" path="res://LevelCreationToolKit/back_ground_bricks.tscn" id="1_frimd"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="2_wrgjy"]
+[ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="3_rl6wb"]
+[ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="4_wrgjy"]
+[ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="5_rl6wb"]
+[ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="6_15kxl"]
+[ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="7_ojbov"]
+
+[node name="Node2D" type="Node2D" unique_id=127604156]
+
+[node name="BackGroundBricks" parent="." unique_id=290586695 instance=ExtResource("1_frimd")]
+tile_map_data = PackedByteArray()
+
+[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("2_wrgjy")]
+position = Vector2(137, -115)
+bounce_wall_container = NodePath("../RatsBarrierStash")
+
+[node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("3_rl6wb")]
+position = Vector2(-84, -30)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1379272089]
+
+[node name="RatsBarrierStash" type="Node2D" parent="." unique_id=1209086681]
+
+[node name="Small Bricks" parent="." unique_id=1338211024 instance=ExtResource("4_wrgjy")]
+
+[node name="Node2D" parent="." unique_id=1661142174 instance=ExtResource("5_rl6wb")]
+visible = false
+
+[node name="Barrier" parent="." unique_id=1849579144 instance=ExtResource("6_15kxl")]
+position = Vector2(135, -47)
+
+[node name="Base Cat" parent="Barrier" unique_id=2128339390 instance=ExtResource("7_ojbov")]
+position = Vector2(-63, 7)

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://chda2lg3xynvg" path="res://Scenes/Walls/viable_bricks.tscn" id="1_671y1"]
 [ext_resource type="Texture2D" uid="uid://crrdl0wtgsdh2" path="res://Assets/Sprites/Cat Alien.png" id="2_bmhr2"]
-[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://Scenes/Entities/Creature's rat.tscn" id="3_0h41w"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="3_0h41w"]
 
 [node name="Stage 1" type="Node2D" unique_id=819547380]
 

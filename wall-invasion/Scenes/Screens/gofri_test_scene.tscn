@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d4joqemh774vf" path="res://Scripts/level.gd" id="1_dhuqy"]
 [ext_resource type="PackedScene" uid="uid://cu1dvoe1rtbvr" path="res://Scenes/Entities/rocket.tscn" id="1_mmfl2"]
-[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://Scenes/Entities/Creature's rat.tscn" id="2_2taxj"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="2_2taxj"]
 [ext_resource type="Texture2D" uid="uid://d3cupfjvhrcvp" path="res://Assets/Sprites/Large Brick Map.png" id="4_mnvwe"]
 [ext_resource type="Texture2D" uid="uid://cxh07hwqemcof" path="res://Assets/Sprites/brick 1.png" id="5_mnvwe"]
 
