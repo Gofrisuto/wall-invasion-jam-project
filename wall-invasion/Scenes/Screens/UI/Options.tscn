@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="1_n7ja5"]
 [ext_resource type="Texture2D" uid="uid://daujfa5n84eq8" path="res://Assets/Sprites/UI Sprites/Brickwork.png" id="2_fsekl"]
-[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://Scenes/Entities/Creature's rat.tscn" id="3_fxyo5"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="3_fxyo5"]
 [ext_resource type="Script" uid="uid://c0dabwoi120mh" path="res://Scenes/Screens/UI/button.gd" id="3_n7ja5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nwrtl"]
@@ -40,8 +40,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_n7ja5")
 
-[node name="CreatureRat" parent="." unique_id=1064230018 instance=ExtResource("3_fxyo5")]
+[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("3_fxyo5")]
 position = Vector2(583, 223)
+bounce_wall_container = NodePath("../Node2D")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=932966655]
 layout_mode = 1
@@ -211,19 +212,20 @@ shape = SubResource("RectangleShape2D_s7nl4")
 [node name="Button" type="Button" parent="." unique_id=1113307938]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.513
+anchor_left = 0.231
 anchor_top = 0.564
-anchor_right = 0.521
+anchor_right = 0.231
 anchor_bottom = 0.564
-offset_left = -4.0
-offset_top = -8.0
-offset_right = 4.0
+offset_left = -31.392761
+offset_top = -40.0
+offset_right = 31.391235
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(9.39, 9.39)
 theme_type_variation = &"BACKBUTTON"
 text = "Back"
 script = ExtResource("3_n7ja5")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1967032675 groups=["bounceWallContainer"]]
+[node name="Node2D" type="Node2D" parent="." unique_id=1967032675]
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

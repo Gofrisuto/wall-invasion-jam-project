@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://k0777ksx8jb6"]
 
-[ext_resource type="Script" uid="uid://d4eesvn7lr1ve" path="res://Barrier.gd" id="1_5qi4r"]
+[ext_resource type="Script" uid="uid://d4eesvn7lr1ve" path="res://Scripts/Barrier.gd" id="1_5qi4r"]
 [ext_resource type="Texture2D" uid="uid://bmxnvq6a2h75y" path="res://Assets/Sprites/Barrier Animation V4.png" id="2_766dp"]
 [ext_resource type="Texture2D" uid="uid://dfsneefc3vsdl" path="res://Assets/Sprites/Barrier dies V2.png" id="3_qqe57"]
 

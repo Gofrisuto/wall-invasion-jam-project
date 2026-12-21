@@ -1,225 +1,14 @@
 [gd_scene format=4 uid="uid://dylwc04ey22m5"]
 
-[ext_resource type="Script" uid="uid://c4m2jk1t6l4ra" path="res://character_body_2d.gd" id="1_mrj4u"]
-[ext_resource type="Texture2D" uid="uid://2cg2u2b7neud" path="res://Assets/Sprites/Rat Sprite Sheet.png" id="2_sfi0d"]
-[ext_resource type="PackedScene" uid="uid://b80rem5wdipxp" path="res://Scenes/Entities/AidObjects/wall_placer.tscn" id="3_xubx1"]
-[ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://Scenes/Entities/New Rocket.tscn" id="4_8xdco"]
-[ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://Scenes/Walls/small_bricks.tscn" id="5_ihyuj"]
-[ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://Scenes/Screens/UI/Barrier Done maybe.tscn" id="6_prpgf"]
-[ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://Scenes/Entities/base_cat.tscn" id="7_k233n"]
-[ext_resource type="PackedScene" uid="uid://fc61hvke56s" path="res://Scenes/Walls/back_ground_bricks.tscn" id="8_sfi0d"]
-[ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://Scenes/Screens/Levels/Pause Menu.tscn" id="9_xubx1"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eur2n"]
-size = Vector2(15, 10)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_npuid"]
-size = Vector2(19, 21)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cy18v"]
-size = Vector2(17, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7jh0y"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(96, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_npuid"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(0, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cy18v"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4wyn3"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(64, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q17fd"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(96, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uv0li"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(128, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ltgrm"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(160, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7bvgq"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(64, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_onnl2"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(32, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6chio"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kv0k5"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8c1wk"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k8qaj"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(0, 64, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fm6wq"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(32, 64, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xenfp"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(64, 64, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d13io"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(96, 64, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bqiil"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(128, 64, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w64fm"]
-atlas = ExtResource("2_sfi0d")
-region = Rect2(160, 64, 32, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_tncfr"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7jh0y")
-}],
-"loop": 1,
-"name": &"Fall",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_npuid")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cy18v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4wyn3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q17fd")
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 2.5
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uv0li")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ltgrm")
-}],
-"loop": 1,
-"name": &"Impact",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7bvgq")
-}],
-"loop": 1,
-"name": &"Middle of Jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_onnl2")
-}],
-"loop": 1,
-"name": &"Up Jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6chio")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kv0k5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8c1wk")
-}],
-"loop": 1,
-"name": &"Walk",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k8qaj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fm6wq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xenfp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d13io")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bqiil")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w64fm")
-}],
-"loop": 1,
-"name": &"Whole jump",
-"speed": 5.0
-}]
+[ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="4_8xdco"]
+[ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="5_ihyuj"]
+[ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="6_prpgf"]
+[ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="7_k233n"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="7_mrj4u"]
+[ext_resource type="PackedScene" uid="uid://fc61hvke56s" path="res://LevelCreationToolKit/back_ground_bricks.tscn" id="8_sfi0d"]
+[ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="9_xubx1"]
 
 [node name="Stage 1 Remake" type="Node2D" unique_id=1507185809]
-
-[node name="CreatureRat" type="CharacterBody2D" parent="." unique_id=1064230018 node_paths=PackedStringArray("ground_hitbox", "jump_hitbox", "jump_mid_hitbox")]
-position = Vector2(20, -169)
-collision_mask = 30
-script = ExtResource("1_mrj4u")
-speed = 100
-jump_force = 400
-jump_release_ratio = 4
-ground_hitbox = NodePath("GroundCollision")
-jump_hitbox = NodePath("JumpCollision")
-jump_mid_hitbox = NodePath("JumpMidCollision")
-max_cayote_time = 0.2
-
-[node name="GroundCollision" type="CollisionShape2D" parent="CreatureRat" unique_id=841813364]
-visible = false
-position = Vector2(-1.5, 10)
-shape = SubResource("RectangleShape2D_eur2n")
-
-[node name="JumpCollision" type="CollisionShape2D" parent="CreatureRat" unique_id=777695664]
-visible = false
-position = Vector2(-1.5, 4.5)
-shape = SubResource("RectangleShape2D_npuid")
-disabled = true
-
-[node name="JumpMidCollision" type="CollisionShape2D" parent="CreatureRat" unique_id=190615374]
-visible = false
-position = Vector2(-0.5, 3)
-shape = SubResource("RectangleShape2D_cy18v")
-disabled = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CreatureRat" unique_id=505067102]
-z_index = 1
-sprite_frames = SubResource("SpriteFrames_tncfr")
-animation = &"Walk"
-
-[node name="WallPlacer" parent="CreatureRat" unique_id=1223047489 instance=ExtResource("3_xubx1")]
 
 [node name="bounceWalls" type="Node2D" parent="." unique_id=906264103 groups=["bounceWallContainer"]]
 
@@ -246,3 +35,10 @@ zoom = Vector2(1.52, 1.52)
 tile_map_data = PackedByteArray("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")
 
 [node name="Node2D" parent="." unique_id=1661142174 instance=ExtResource("9_xubx1")]
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=889580522]
+position = Vector2(2, -163)
+
+[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("7_mrj4u")]
+position = Vector2(37, -186)
+bounce_wall_container = NodePath("../Node2D2")
