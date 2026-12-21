@@ -23,7 +23,7 @@ region = Rect2(96, 0, 32, 64)
 [sub_resource type="SpriteFrames" id="SpriteFrames_f6s5v"]
 animations = [{
 "frames": [{
-"duration": 5.0,
+"duration": 1.0,
 "texture": ExtResource("2_ely3b")
 }],
 "loop": 1,
@@ -48,10 +48,25 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwdc1"]
+size = Vector2(31, 30)
+
 [node name="Base Cat" type="Node2D" unique_id=2128339390]
 script = ExtResource("1_mwdc1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1536438731]
 sprite_frames = SubResource("SpriteFrames_f6s5v")
-animation = &"Explosion"
+animation = &"Hover"
 autoplay = "Hover"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=608979817]
+visible = false
+z_index = 2
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1335836405]
+position = Vector2(-0.5, -17)
+shape = SubResource("RectangleShape2D_mwdc1")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

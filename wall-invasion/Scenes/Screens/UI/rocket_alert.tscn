@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cblwpidxt16yg"]
+
+[ext_resource type="Texture2D" uid="uid://d3yqju6gfbbw4" path="res://Assets/Sprites/UI Sprites/Rocket Incoming.png" id="1_7kfre"]
+[ext_resource type="Script" uid="uid://ci4foue8x8p4" path="res://Scenes/Screens/UI/rocket_alert.gd" id="2_qsksk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsksk"]
+atlas = ExtResource("1_7kfre")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgwu2"]
+atlas = ExtResource("1_7kfre")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uqrd"]
+atlas = ExtResource("1_7kfre")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yd618"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsksk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgwu2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uqrd")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="Rocket Alert" type="AnimatedSprite2D" unique_id=354011946]
+sprite_frames = SubResource("SpriteFrames_yd618")
+animation = &"new_animation"
+autoplay = "new_animation"
+script = ExtResource("2_qsksk")
+
+[node name="Timer" type="Timer" parent="." unique_id=339050671]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

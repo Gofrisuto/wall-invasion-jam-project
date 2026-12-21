@@ -21,3 +21,4 @@ scale = Vector2(2.095, 2.095)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1508831705]
 position = Vector2(84, -406.99997)
 scale = Vector2(2.095, 2.095)
+zoom = Vector2(0.31, 0.31)
