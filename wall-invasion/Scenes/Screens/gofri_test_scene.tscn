@@ -39,9 +39,12 @@ size = Vector2(20, 111)
 script = ExtResource("1_dhuqy")
 start = NodePath("Start")
 
-[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("2_2taxj")]
+[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container", "camera") instance=ExtResource("2_2taxj")]
 walls = 4
+ground_pound_scale = 2
 bounce_wall_container = NodePath("../BounceWallContainer")
+camera = NodePath("../Camera2D")
+zoom_time = 0.15
 
 [node name="Rocket" parent="." unique_id=329905123 instance=ExtResource("1_mmfl2")]
 position = Vector2(-194, 77)
