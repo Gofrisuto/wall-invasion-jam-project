@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chryq30kbqqa3"]
 
-[ext_resource type="Script" uid="uid://c4m2jk1t6l4ra" path="res://character_body_2d.gd" id="1_ggi1o"]
+[ext_resource type="Script" uid="uid://c4m2jk1t6l4ra" path="res://Scripts/character_body_2d.gd" id="1_ggi1o"]
 [ext_resource type="AudioStream" uid="uid://cx2kqqwslndta" path="res://Assets/Sfx/walk_sfx.wav" id="2_4wyn3"]
 [ext_resource type="Texture2D" uid="uid://2cg2u2b7neud" path="res://Assets/Sprites/Rat Sprite Sheet.png" id="2_npuid"]
 [ext_resource type="PackedScene" uid="uid://b80rem5wdipxp" path="res://Scenes/Entities/AidObjects/wall_placer.tscn" id="3_cy18v"]
@@ -237,9 +237,11 @@ max_polyphony = 3
 
 [node name="JumpSfx" type="AudioStreamPlayer" parent="Sfx" unique_id=2125791228]
 stream = ExtResource("3_q17fd")
+volume_db = -36.935
 
 [node name="LandSfx" type="AudioStreamPlayer" parent="Sfx" unique_id=1236306207]
 stream = ExtResource("3_q17fd")
+volume_db = -80.0
 
 [connection signal="timeout" from="Timers/ImpactTimer" to="." method="impact_ended"]
 [connection signal="timeout" from="Timers/WalkSfxTimer" to="." method="walk_sfx_timer"]

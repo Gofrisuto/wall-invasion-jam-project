@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://pwlr0o6du54m"]
 
-[ext_resource type="Script" uid="uid://cn11shg0lxy3n" path="res://Scenes/Screens/Levels/pause_menu.gd" id="1_ftgta"]
-[ext_resource type="Texture2D" uid="uid://d3soasbeuojqw" path="res://Assets/Sprites/UI Sprites/Pause.png" id="1_hemxb"]
-[ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="2_ju5i5"]
-[ext_resource type="Script" uid="uid://c0dabwoi120mh" path="res://Scenes/Screens/UI/button.gd" id="4_ftgta"]
+[ext_resource type="Script" uid="uid://cn11shg0lxy3n" path="res://Scenes/Screens/UI/pause_menu.gd" id="1_aprft"]
+[ext_resource type="Texture2D" uid="uid://d3soasbeuojqw" path="res://Assets/Sprites/UI Sprites/Pause.png" id="2_sqb38"]
+[ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="3_yqygr"]
+[ext_resource type="Script" uid="uid://c0dabwoi120mh" path="res://Scenes/Screens/UI/button.gd" id="4_gfp8e"]
 
 [node name="Node2D" type="CanvasLayer" unique_id=1661142174]
 process_mode = 3
-script = ExtResource("1_ftgta")
+script = ExtResource("1_aprft")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1565497867]
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0.80591464, 0.74345773, 0.84313726, 0.10980392)
+color = Color(0.80784315, 0.74509805, 0.84313726, 0.18039216)
 
 [node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1779308341]
 layout_mode = 1
@@ -27,7 +27,7 @@ offset_right = 192.0
 offset_bottom = 212.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_hemxb")
+texture = ExtResource("2_sqb38")
 
 [node name="Main Menu" type="Button" parent="ColorRect/TextureRect" unique_id=2093410099]
 layout_mode = 1
@@ -42,7 +42,7 @@ offset_right = 48.0
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_ju5i5")
+theme = ExtResource("3_yqygr")
 theme_type_variation = &"FlatButton"
 theme_override_colors/font_color = Color(0.6117647, 0.09803922, 0.09803922, 1)
 theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
@@ -50,4 +50,4 @@ theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Main Menu"
-script = ExtResource("4_ftgta")
+script = ExtResource("4_gfp8e")

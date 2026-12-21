@@ -2,17 +2,33 @@
 
 [ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="1_d0t0a"]
 [ext_resource type="Texture2D" uid="uid://caglcxlvknxg6" path="res://Assets/Sprites/UI Sprites/Controls Brickwork.png" id="2_i2i6d"]
+[ext_resource type="Texture2D" uid="uid://b8qlasnqadn7h" path="res://Assets/Sprites/UI Sprites/A.png" id="3_3vq0g"]
 [ext_resource type="Script" uid="uid://c0dabwoi120mh" path="res://Scenes/Screens/UI/button.gd" id="3_i2i6d"]
-[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://Scenes/Entities/Creature's rat.tscn" id="4_itrxk"]
+[ext_resource type="Texture2D" uid="uid://dfn1826ngps2g" path="res://Assets/Sprites/UI Sprites/Right.png" id="4_4wnxs"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="4_itrxk"]
+[ext_resource type="Texture2D" uid="uid://g3gk3jj5k4nf" path="res://Assets/Sprites/UI Sprites/D.png" id="5_n7g6s"]
+[ext_resource type="Texture2D" uid="uid://dlkvwhfqxlbvx" path="res://Assets/Sprites/UI Sprites/Left.png" id="6_y6vx1"]
+[ext_resource type="Texture2D" uid="uid://qltdc862riny" path="res://Assets/Sprites/UI Sprites/Shift.png" id="7_fnraa"]
+[ext_resource type="Texture2D" uid="uid://d1lg18jmfllxa" path="res://Assets/Sprites/UI Sprites/Space.png" id="8_qpjuy"]
+[ext_resource type="Texture2D" uid="uid://c8w7o7dj8st22" path="res://Assets/Sprites/UI Sprites/Up.png" id="9_qbupd"]
+[ext_resource type="Texture2D" uid="uid://c5qkleqliv6oo" path="res://Assets/Sprites/UI Sprites/down.png" id="10_tqw8x"]
+[ext_resource type="Texture2D" uid="uid://ufsblafejvof" path="res://Assets/Sprites/UI Sprites/Activate Place Mode.png" id="11_gulro"]
+[ext_resource type="Texture2D" uid="uid://hwljve47gwkp" path="res://Assets/Sprites/UI Sprites/PlaceCancel.png" id="12_rwi8o"]
+[ext_resource type="Texture2D" uid="uid://dpqchtqdjtta0" path="res://Assets/Sprites/UI Sprites/Rotate.png" id="13_n1k07"]
+[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="16_a778u"]
+[ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="17_4wnxs"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n7ja5"]
 font_size = 42
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_77uuq"]
-size = Vector2(52.816406, 27.5)
+size = Vector2(65.2041, 27.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2i6d"]
-size = Vector2(68.5, 121)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vq0g"]
+size = Vector2(73.2041, 27.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wnxs"]
+size = Vector2(114.60205, 27.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_itrxk"]
 size = Vector2(434.125, 86.5)
@@ -24,16 +40,19 @@ size = Vector2(166.53125, 40)
 size = Vector2(131.26563, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7tqg0"]
-size = Vector2(90.63281, 29)
+size = Vector2(172.63281, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qtjnw"]
-size = Vector2(39, 29)
+size = Vector2(90.5, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cq57n"]
 size = Vector2(67.63281, 29)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7g6s"]
+size = Vector2(18, 27.5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_54udf"]
-size = Vector2(66.4082, 30.75)
+size = Vector2(72.2041, 38.375)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_itrxk"]
 b = Vector2(30, 188)
@@ -45,15 +64,20 @@ b = Vector2(16, 85)
 b = Vector2(38, 91)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_i8u8b"]
-b = Vector2(69, 95)
+a = Vector2(-2, -3)
+b = Vector2(36, 51)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_e613v"]
 a = Vector2(13, 6)
 b = Vector2(-12, 160)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_8qyi0"]
-a = Vector2(20, -3)
-b = Vector2(-25, 73)
+a = Vector2(34, -23)
+b = Vector2(-27, 91)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_n7g6s"]
+a = Vector2(-23, -41)
+b = Vector2(-22, 74)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_3vq0g"]
 a = Vector2(-3, 33)
@@ -97,24 +121,6 @@ texture = ExtResource("2_i2i6d")
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
-[node name="reminder" type="Label" parent="." unique_id=457781577]
-layout_mode = 0
-offset_left = -207.0
-offset_top = 496.0
-offset_right = 170.0
-offset_bottom = 610.0
-text = "ADD BOUNCING ROCKETS HERE IF WE HAVE TIME"
-metadata/_edit_lock_ = true
-
-[node name="reminder2" type="Label" parent="." unique_id=2017656536]
-layout_mode = 0
-offset_left = 830.0
-offset_top = 519.0
-offset_right = 1363.0
-offset_bottom = 633.0
-text = "ADD BOUNCING ROCKETS HERE IF WE HAVE TIME"
-metadata/_edit_lock_ = true
-
 [node name="Control" type="Control" parent="." unique_id=1718534288]
 layout_mode = 1
 anchors_preset = 15
@@ -124,7 +130,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="Control" type="Control" parent="Control" unique_id=1704218052]
+[node name="Pandora\'s node2" type="Control" parent="Control" unique_id=1704218052]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,7 +139,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/Control" unique_id=794964645]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Pandora\'s node2" unique_id=794964645]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.435
@@ -147,19 +153,31 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Left_Right" type="Label" parent="Control/Control/VBoxContainer" unique_id=1240611866]
+[node name="Left_Right" type="Label" parent="Control/Pandora\'s node2/VBoxContainer" unique_id=1240611866]
 layout_mode = 2
 text = "Left/Right"
 
-[node name="Jump" type="Label" parent="Control/Control/VBoxContainer" unique_id=625028475]
+[node name="Jump" type="Label" parent="Control/Pandora\'s node2/VBoxContainer" unique_id=625028475]
 layout_mode = 2
 text = "Jump"
 
-[node name="Jump2" type="Label" parent="Control/Control/VBoxContainer" unique_id=298428469]
+[node name="Jump2" type="Label" parent="Control/Pandora\'s node2/VBoxContainer" unique_id=298428469]
 layout_mode = 2
-text = "Slow Down"
+text = "Slow,Stomp"
 
-[node name="Controls" type="Label" parent="Control/Control" unique_id=815418999]
+[node name="Label" type="Label" parent="Control/Pandora\'s node2/VBoxContainer" unique_id=602745621]
+layout_mode = 2
+text = "Place Mode"
+
+[node name="Rotate And Place" type="Label" parent="Control/Pandora\'s node2/VBoxContainer" unique_id=523412300]
+layout_mode = 2
+text = "Rat-ate "
+
+[node name="Rotate And Place2" type="Label" parent="Control/Pandora\'s node2/VBoxContainer" unique_id=1078029624]
+layout_mode = 2
+text = "Place/Unplace"
+
+[node name="Controls" type="Label" parent="Control/Pandora\'s node2" unique_id=815418999]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -173,16 +191,170 @@ grow_horizontal = 2
 text = "Controls"
 label_settings = SubResource("LabelSettings_n7ja5")
 
-[node name="Rotate And Place" type="Label" parent="Control/Control" unique_id=523412300]
+[node name="TextureRect" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=1235871415]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.05
-anchor_right = -0.03
-offset_left = 511.0
-offset_top = 347.5
-offset_right = 641.0
-offset_bottom = 374.5
-text = "Rat-ate And  Place"
+anchor_left = 0.528
+anchor_top = 0.27
+anchor_right = 0.528
+anchor_bottom = 0.27
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_3vq0g")
+
+[node name="TextureRect3" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=765457340]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.581
+anchor_top = 0.27
+anchor_right = 0.581
+anchor_bottom = 0.27
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_4wnxs")
+
+[node name="TextureRect4" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=536255412]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.605
+anchor_top = 0.27
+anchor_right = 0.605
+anchor_bottom = 0.27
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_n7g6s")
+
+[node name="TextureRect2" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=1233162028]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.551
+anchor_top = 0.27
+anchor_right = 0.551
+anchor_bottom = 0.27
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_y6vx1")
+
+[node name="TextureRect8" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=270919216]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.563
+anchor_top = 0.371
+anchor_right = 0.563
+anchor_bottom = 0.386
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_fnraa")
+
+[node name="TextureRect5" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=175469923]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.485
+anchor_top = 0.318
+anchor_right = 0.485
+anchor_bottom = 0.318
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_qpjuy")
+
+[node name="TextureRect6" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=1671541723]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.528
+anchor_top = 0.319
+anchor_right = 0.528
+anchor_bottom = 0.319
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_qbupd")
+
+[node name="TextureRect7" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=1927639774]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.528
+anchor_top = 0.377
+anchor_right = 0.528
+anchor_bottom = 0.377
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_tqw8x")
+
+[node name="TextureRect9" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=2088190738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.528
+anchor_top = 0.451
+anchor_right = 0.528
+anchor_bottom = 0.451
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_gulro")
+
+[node name="TextureRect11" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=273004319]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.557
+anchor_top = 0.566
+anchor_right = 0.557
+anchor_bottom = 0.566
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_rwi8o")
+
+[node name="TextureRect10" type="TextureRect" parent="Control/Pandora\'s node2" unique_id=977342443]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.508
+anchor_right = 0.497
+anchor_bottom = 0.508
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_n1k07")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1868607595]
 visible = false
@@ -190,12 +362,24 @@ collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape2D22" type="CollisionShape2D" parent="StaticBody2D" unique_id=938552407]
-position = Vector2(565, 271)
+position = Vector2(549.7959, 246)
 shape = SubResource("RectangleShape2D_77uuq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=982219773]
-position = Vector2(680, 585)
-shape = SubResource("RectangleShape2D_i2i6d")
+[node name="CollisionShape2D24" type="CollisionShape2D" parent="StaticBody2D" unique_id=2129422590]
+position = Vector2(632.39795, 245)
+shape = SubResource("RectangleShape2D_3vq0g")
+
+[node name="CollisionShape2D25" type="CollisionShape2D" parent="StaticBody2D" unique_id=1822233006]
+position = Vector2(582, 207)
+shape = SubResource("RectangleShape2D_3vq0g")
+
+[node name="CollisionShape2D26" type="CollisionShape2D" parent="StaticBody2D" unique_id=867073217]
+position = Vector2(651.699, 174)
+shape = SubResource("RectangleShape2D_4wnxs")
+
+[node name="CollisionShape2D23" type="CollisionShape2D" parent="StaticBody2D" unique_id=1129230703]
+position = Vector2(557, 281)
+shape = SubResource("RectangleShape2D_77uuq")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=148842464]
 position = Vector2(577.9375, 37)
@@ -206,27 +390,39 @@ position = Vector2(574.7344, 123)
 shape = SubResource("RectangleShape2D_id3k5")
 
 [node name="CollisionShape2D15" type="CollisionShape2D" parent="StaticBody2D" unique_id=1549696082]
-position = Vector2(539.3672, 195.5)
+position = Vector2(518, 173)
 shape = SubResource("RectangleShape2D_e6btr")
 
 [node name="CollisionShape2D16" type="CollisionShape2D" parent="StaticBody2D" unique_id=669794150]
-position = Vector2(496.6836, 361)
+position = Vector2(538, 357)
 shape = SubResource("RectangleShape2D_7tqg0")
 
 [node name="CollisionShape2D18" type="CollisionShape2D" parent="StaticBody2D" unique_id=1858142585]
-position = Vector2(575.5, 361)
+position = Vector2(498.75, 319)
 shape = SubResource("RectangleShape2D_qtjnw")
 
 [node name="CollisionShape2D17" type="CollisionShape2D" parent="StaticBody2D" unique_id=610950838]
-position = Vector2(654.8164, 360)
+position = Vector2(486, 281)
 shape = SubResource("RectangleShape2D_cq57n")
 
 [node name="CollisionShape2D19" type="CollisionShape2D" parent="StaticBody2D" unique_id=235073497]
-position = Vector2(498.5918, 234.75)
+position = Vector2(481, 210)
 shape = SubResource("RectangleShape2D_77uuq")
 
+[node name="CollisionShape2D27" type="CollisionShape2D" parent="StaticBody2D" unique_id=259372693]
+position = Vector2(607, 287)
+shape = SubResource("RectangleShape2D_n7g6s")
+
+[node name="CollisionShape2D28" type="CollisionShape2D" parent="StaticBody2D" unique_id=464598848]
+position = Vector2(571, 323)
+shape = SubResource("RectangleShape2D_n7g6s")
+
+[node name="CollisionShape2D29" type="CollisionShape2D" parent="StaticBody2D" unique_id=423746554]
+position = Vector2(640, 360)
+shape = SubResource("RectangleShape2D_n7g6s")
+
 [node name="CollisionShape2D20" type="CollisionShape2D" parent="StaticBody2D" unique_id=1762642027]
-position = Vector2(597, 520)
+position = Vector2(612.89795, 575.8125)
 shape = SubResource("RectangleShape2D_54udf")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1022049666]
@@ -258,12 +454,16 @@ position = Vector2(755, 225)
 shape = SubResource("SegmentShape2D_e613v")
 
 [node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=1273351693]
-position = Vector2(728, 352)
+position = Vector2(733, 338)
 shape = SubResource("SegmentShape2D_8qyi0")
 
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" unique_id=12727482]
-position = Vector2(681, 452)
+position = Vector2(677, 441)
 shape = SubResource("SegmentShape2D_8qyi0")
+
+[node name="CollisionShape2D30" type="CollisionShape2D" parent="StaticBody2D" unique_id=1710560392]
+position = Vector2(672, 573)
+shape = SubResource("SegmentShape2D_n7g6s")
 
 [node name="CollisionShape2D13" type="CollisionShape2D" parent="StaticBody2D" unique_id=1751024849]
 position = Vector2(713, 384)
@@ -274,16 +474,16 @@ position = Vector2(410, 362)
 shape = SubResource("SegmentShape2D_4wnxs")
 
 [node name="CollisionShape2D21" type="CollisionShape2D" parent="StaticBody2D" unique_id=1212858896]
-position = Vector2(501, 271)
+position = Vector2(482, 247)
 shape = SubResource("RectangleShape2D_77uuq")
 
 [node name="Button" type="Button" parent="." unique_id=1055830104]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.49
-anchor_top = 0.835
+anchor_left = 0.519
+anchor_top = 0.922
 anchor_right = 0.545
-anchor_bottom = 0.835
+anchor_bottom = 0.922
 offset_left = -4.0
 offset_top = -8.0
 offset_right = 4.0
@@ -292,8 +492,65 @@ grow_vertical = 0
 theme_type_variation = &"BACKBUTTON"
 text = "Back"
 script = ExtResource("3_i2i6d")
+metadata/_edit_use_anchors_ = true
 
-[node name="CreatureRat" parent="." unique_id=1064230018 instance=ExtResource("4_itrxk")]
-position = Vector2(128, 546)
+[node name="Node2D" type="Node2D" parent="." unique_id=1022624819]
+position = Vector2(578, 319)
+
+[node name="BounceWall" parent="." unique_id=1496483319 instance=ExtResource("16_a778u")]
+position = Vector2(649.00006, 177)
+rotation = 0.4712389
+
+[node name="BounceWall3" parent="." unique_id=617989102 instance=ExtResource("16_a778u")]
+position = Vector2(624.00006, 243.00003)
+rotation = 0.4712389
+
+[node name="BounceWall4" parent="." unique_id=1388495377 instance=ExtResource("16_a778u")]
+position = Vector2(120, 542)
+rotation = 0.7853982
+
+[node name="BounceWall9" parent="." unique_id=1984590138 instance=ExtResource("16_a778u")]
+position = Vector2(1031, 468)
+rotation = 0.7853982
+
+[node name="BounceWall10" parent="." unique_id=543955870 instance=ExtResource("16_a778u")]
+position = Vector2(1314.0001, 547.0001)
+rotation = 0.7853982
+
+[node name="BounceWall6" parent="." unique_id=377522424 instance=ExtResource("16_a778u")]
+position = Vector2(-170.00003, 471.00003)
+rotation = 0.7853982
+
+[node name="BounceWall5" parent="." unique_id=714191335 instance=ExtResource("16_a778u")]
+position = Vector2(123, 475)
+rotation = -0.7853982
+
+[node name="BounceWall7" parent="." unique_id=1906145510 instance=ExtResource("16_a778u")]
+position = Vector2(-167, 547)
+rotation = -0.7853982
+
+[node name="BounceWall8" parent="." unique_id=415949659 instance=ExtResource("16_a778u")]
+position = Vector2(1028, 544)
+rotation = -0.7853982
+
+[node name="BounceWall11" parent="." unique_id=1062005376 instance=ExtResource("16_a778u")]
+position = Vector2(1312, 464)
+rotation = -0.7853982
+
+[node name="BounceWall2" parent="." unique_id=225584593 instance=ExtResource("16_a778u")]
+position = Vector2(593.00006, 205.00002)
+rotation = 0.4712389
+
+[node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("17_4wnxs")]
+position = Vector2(-70, 547)
+
+[node name="New Rocket2" parent="." unique_id=2028706286 instance=ExtResource("17_4wnxs")]
+position = Vector2(1195, 547)
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=1546544084]
+position = Vector2(653, 209)
+
+[node name="CreatureRat" parent="Node2D2" unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("4_itrxk")]
+bounce_wall_container = NodePath("../../Node2D")
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ejwa8rtbjd21"]
 
-[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://Scenes/Entities/Creature's rat.tscn" id="1_op2u0"]
+[ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="1_op2u0"]
 [ext_resource type="PackedScene" uid="uid://chda2lg3xynvg" path="res://Scenes/Walls/viable_bricks.tscn" id="3_k2gk2"]
-[ext_resource type="PackedScene" uid="uid://basw6jiy45ksh" path="res://Scenes/Entities/bounce_wall.tscn" id="5_sc5eu"]
+[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="5_sc5eu"]
 [ext_resource type="PackedScene" uid="uid://cu1dvoe1rtbvr" path="res://Scenes/Entities/rocket.tscn" id="6_711uq"]
 
 [node name="CreatureTestScene" type="Node2D" unique_id=508302071]
