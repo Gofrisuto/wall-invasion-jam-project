@@ -11,6 +11,7 @@ enum CollisionState {GROUND, JUMP, JUMP_MID}
 enum SpriteState {IDLE, WALK, JUMP_UP, JUMP_MID, FALL, IMPACT}
 
 @export var walls := 3
+
 @export var ground_hitbox: CollisionShape2D
 @export var jump_hitbox: CollisionShape2D
 @export var jump_mid_hitbox: CollisionShape2D

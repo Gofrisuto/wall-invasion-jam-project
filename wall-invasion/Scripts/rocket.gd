@@ -38,4 +38,3 @@ func bouncing(collision: KinematicCollision2D) -> void:
 	#position += displacement
 	move_and_collide(displacement)
 	rotation = direction.angle()
-	
