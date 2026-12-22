@@ -23,8 +23,7 @@ var og_camera_position: Vector2
 func _ready() -> void:
 	bounce_wall_container = $"..".bounce_wall_container
 	camera =                $"..".camera as Camera2D
-	og_camera_position =    camera.position
-	og_zoom =               camera.zoom
+
 	
 	if bounce_wall_container == null:
 		print("ERROR: no asigned bounce wall container in scene. 
@@ -33,7 +32,9 @@ func _ready() -> void:
 	if camera == null:
 		print("ERROR: no assigned camera in scene. 
 		Please asign a camera in the CreatureRat node")
-		
+	else:
+		og_camera_position = camera.position
+		og_zoom =            camera.zoom
 
 
 func camera_zoom(zoom_in: bool) -> void:

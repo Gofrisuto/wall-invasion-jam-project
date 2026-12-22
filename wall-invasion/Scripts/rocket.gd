@@ -2,16 +2,7 @@ extends RigidBody2D
 
 @export var speed: int
 var direction := Vector2.RIGHT
-var death: Signal
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+var can_die := false
 
 
 func _physics_process(delta: float) -> void:
@@ -38,3 +29,28 @@ func bouncing(collision: KinematicCollision2D) -> void:
 	#position += displacement
 	move_and_collide(displacement)
 	rotation = direction.angle()
+
+
+func somethings_in_the_way(body: Node2D) -> void:
+	#print("something was in the way")
+	if body is TileMapLayer:
+		rocket_explodes()
+	else:
+		body.da_cat_explodes()
+
+
+func rocket_explodes() -> void:
+	#print("explosion started")
+	speed = 0
+	$HitScan.set_deferred("monitoring", false)
+	$AnimatedSprite2D.position = Vector2.ZERO #rocket animation needs it to be at y=7.5
+	$AnimatedSprite2D.play("explosion")
+	$Sfx/ExplosionSfx.play()
+	can_die = true
+
+
+func rocket_dies() -> void:
+	print("can die:")
+	print(can_die)
+	if can_die:
+		$".".owner.restart()
