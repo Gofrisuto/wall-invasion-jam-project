@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://4a320w58av8y"]
 
 [ext_resource type="Script" uid="uid://b20beheht1bsi" path="res://Scripts/global.gd" id="1_hgqti"]
+[ext_resource type="AudioStream" uid="uid://bj10r245p7dt7" path="res://Assets/Music/small_world.wav" id="2_ld65o"]
+[ext_resource type="AudioStream" uid="uid://d120gxkk588i6" path="res://Assets/Music/trial.wav" id="3_l6gnd"]
+[ext_resource type="AudioStream" uid="uid://b17aov3hv1ci5" path="res://Assets/Music/and_error.wav" id="4_k1c8b"]
 
 [node name="Global" type="Node" unique_id=846672298]
+process_mode = 3
 script = ExtResource("1_hgqti")
+menu_song = ExtResource("2_ld65o")
+tutorial_song = ExtResource("3_l6gnd")
+default_song = ExtResource("4_k1c8b")
+pause_music_volume = -15.0
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=9673512]
 autoplay = true

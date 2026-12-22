@@ -15,6 +15,7 @@ func _input(_event: InputEvent) -> void:
 	if  Input.is_action_just_pressed("Pause"):
 		get_tree().paused = not get_tree().paused
 		visible = get_tree().paused
+		#Global.pause_change(get_tree().paused)
 
 
 func to_main_menu() -> void:

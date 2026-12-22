@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dfs2qfr515jae" path="res://Assets/Sprites/rocket sprite sheet V1.png" id="2_8vbq2"]
 [ext_resource type="Texture2D" uid="uid://dh2qsiyk20toq" path="res://Assets/Sprites/Explosion Sprite Sheet.png" id="3_idckf"]
 [ext_resource type="AudioStream" uid="uid://yuprsfhbbbom" path="res://Assets/Sfx/explosion_placeholder.wav" id="4_e0rvi"]
+[ext_resource type="Script" uid="uid://gaf0d0r6kwgk" path="res://Scripts/player_mounter.gd" id="4_f44ar"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73tyw"]
 atlas = ExtResource("2_8vbq2")
@@ -138,33 +139,33 @@ position = Vector2(-1, 0)
 rotation = -1.57079
 shape = SubResource("RectangleShape2D_6ys76")
 
-[node name="PlayerGround" type="StaticBody2D" parent="." unique_id=2064267681]
+[node name="Vizelvalaszto" type="Node" parent="." unique_id=340858117]
+
+[node name="PlayerMounter" type="Area2D" parent="Vizelvalaszto" unique_id=1602558262]
+collision_layer = 0
+collision_mask = 128
+monitoring = false
+script = ExtResource("4_f44ar")
+
+[node name="PlayerGround" type="StaticBody2D" parent="Vizelvalaszto/PlayerMounter" unique_id=2064267681]
 collision_layer = 32
 
-[node name="RocketBack" type="CollisionShape2D" parent="PlayerGround" unique_id=939449194]
+[node name="RocketBack" type="CollisionShape2D" parent="Vizelvalaszto/PlayerMounter/PlayerGround" unique_id=939449194]
 z_index = 1079
 position = Vector2(0, -6.5)
 shape = SubResource("SegmentShape2D_lunx2")
 disabled = true
 
-[node name="PlayerMounter" type="Area2D" parent="." unique_id=1602558262]
-collision_layer = 0
-collision_mask = 128
-
-[node name="MountCheck" type="CollisionShape2D" parent="PlayerMounter" unique_id=1391572968]
+[node name="MountCheck" type="CollisionShape2D" parent="Vizelvalaszto/PlayerMounter" unique_id=1391572968]
 position = Vector2(2, -12.5)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_e0rvi")
 
-[node name="MountCooldown" type="Timer" parent="PlayerMounter" unique_id=1132022917]
+[node name="InMount" type="Timer" parent="Vizelvalaszto/PlayerMounter" unique_id=1159815998]
 wait_time = 0.5
 one_shot = true
 
-[node name="InMount" type="Timer" parent="PlayerMounter" unique_id=1159815998]
-wait_time = 0.5
-one_shot = true
-
-[node name="MountPosition" type="Node2D" parent="PlayerMounter" unique_id=1227982402]
+[node name="MountPosition" type="Node2D" parent="Vizelvalaszto/PlayerMounter" unique_id=1227982402]
 position = Vector2(2, -23)
 
 [node name="Sfx" type="Node2D" parent="." unique_id=102546438]
@@ -175,7 +176,6 @@ pitch_scale = 0.5
 
 [connection signal="body_entered" from="EnemyScan" to="." method="hit_enemy"]
 [connection signal="body_entered" from="EnvironmentScan" to="." method="rocket_explodes"]
-[connection signal="body_entered" from="PlayerMounter" to="." method="player_mount"]
-[connection signal="body_exited" from="PlayerMounter" to="." method="player_unmount"]
-[connection signal="timeout" from="PlayerMounter/MountCooldown" to="." method="can_mount_again"]
-[connection signal="timeout" from="PlayerMounter/InMount" to="." method="can_unmount"]
+[connection signal="body_entered" from="Vizelvalaszto/PlayerMounter" to="." method="player_mount"]
+[connection signal="body_exited" from="Vizelvalaszto/PlayerMounter" to="." method="player_unmount"]
+[connection signal="timeout" from="Vizelvalaszto/PlayerMounter/InMount" to="." method="can_unmount"]
