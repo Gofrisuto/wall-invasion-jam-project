@@ -2,19 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dqmfyaonmpts2" path="res://Scripts/ghost_wall.gd" id="1_o5aa1"]
 [ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="2_vl4x4"]
-
-[sub_resource type="Gradient" id="Gradient_1g83h"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_bvyrm"]
-gradient = SubResource("Gradient_1g83h")
-fill_from = Vector2(0, 0.0176211)
+[ext_resource type="Texture2D" uid="uid://c6fsgqioshvxb" path="res://Assets/Sprites/UI Sprites/Barrier Vfinal maybe.png" id="3_11qys"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmq1h"]
-size = Vector2(64, 64)
+size = Vector2(4, 42)
 
 [node name="GhostWall" type="Area2D" unique_id=512210487]
-scale = Vector2(0.05, 0.5)
 collision_layer = 0
 collision_mask = 15
 script = ExtResource("1_o5aa1")
@@ -24,7 +17,8 @@ rotate_per_scroll = 15.0
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1279574503]
 modulate = Color(1, 1, 1, 0.588235)
 z_index = 955
-texture = SubResource("GradientTexture2D_bvyrm")
+rotation = -0.7853982
+texture = ExtResource("3_11qys")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1113190481]
 shape = SubResource("RectangleShape2D_mmq1h")
