@@ -57,12 +57,8 @@ func rocket_explodes(_body: Node2D) -> void:
 	$AnimatedSprite2D.position = Vector2.ZERO #rocket animation needs it to be at y=7.5
 	$AnimatedSprite2D.play("explosion")
 	$Sfx/ExplosionSfx.play()
+	$".".owner.restart()
 	can_die = true
-
-
-func rocket_dies() -> void:
-	if can_die:
-		$".".owner.restart()
 
 
 func hit_enemy(body: Node2D) -> void:

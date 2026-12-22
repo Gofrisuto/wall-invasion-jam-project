@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d715y0j04i"]
+
+[ext_resource type="PackedScene" uid="uid://mgn7atu0euiu" path="res://LevelCreationToolKit/restart_animation.tscn" id="1_6siq7"]
+[ext_resource type="Script" uid="uid://duisuvtjorhrr" path="res://LevelCreationToolKit/ui.gd" id="1_dyqe7"]
+[ext_resource type="PackedScene" uid="uid://cx0msjhaboi7w" path="res://Scenes/Entities/AidObjects/gofri_pause.tscn" id="2_xevdj"]
+
+[node name="UI" type="CanvasLayer" unique_id=1447512991]
+process_mode = 3
+script = ExtResource("1_dyqe7")
+
+[node name="RestartAnimation" parent="." unique_id=1619504613 instance=ExtResource("1_6siq7")]
+
+[node name="GofriPause" parent="." unique_id=513257415 instance=ExtResource("2_xevdj")]

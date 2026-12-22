@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="5_e3lef"]
 [ext_resource type="Texture2D" uid="uid://cxh07hwqemcof" path="res://Assets/Sprites/brick 1.png" id="5_mnvwe"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="6_e3lef"]
-[ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="8_3mwxu"]
+[ext_resource type="PackedScene" uid="uid://d715y0j04i" path="res://LevelCreationToolKit/ui.tscn" id="8_3mwxu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2taxj"]
 texture = ExtResource("4_mnvwe")
@@ -521,6 +521,7 @@ size = Vector2(20, 111)
 script = ExtResource("1_dhuqy")
 start = NodePath("Start")
 path_to_itself = "res://Scenes/Screens/gofri_test_scene.tscn"
+restart_time = 0.3
 
 [node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container", "camera") instance=ExtResource("2_2taxj")]
 position = Vector2(-263, 130)
@@ -566,4 +567,4 @@ position = Vector2(174, -75)
 [node name="Base Cat2" parent="." unique_id=1439888966 instance=ExtResource("6_e3lef")]
 position = Vector2(-5, 65)
 
-[node name="PauseMenu" parent="." unique_id=1661142174 instance=ExtResource("8_3mwxu")]
+[node name="UI" parent="." unique_id=1447512991 instance=ExtResource("8_3mwxu")]

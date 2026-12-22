@@ -142,6 +142,5 @@ shape = SubResource("RectangleShape2D_5akww")
 stream = ExtResource("4_e0rvi")
 pitch_scale = 0.5
 
-[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="rocket_dies"]
 [connection signal="body_entered" from="EnemyScan" to="." method="hit_enemy"]
 [connection signal="body_entered" from="EnvironmentScan" to="." method="rocket_explodes"]
