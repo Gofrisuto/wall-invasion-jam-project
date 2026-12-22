@@ -33,7 +33,7 @@ var has_played_walk_sfx := false
 @export var midair_velocity_range: int = 50
 @export var slow_down: float = 0.5
 @export var zoom: float
-@export var zoom_distance: float
+#@export var zoom_distance: float
 @export var zoom_time: float = 0.5
 
 

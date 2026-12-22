@@ -528,8 +528,7 @@ walls = 4
 ground_pound_scale = 2
 bounce_wall_container = NodePath("../BounceWallContainer")
 camera = NodePath("../Camera2D")
-zoom = 2.5
-zoom_distance = 50.0
+zoom_time = 0.15
 
 [node name="BounceWallContainer" type="Node2D" parent="." unique_id=1510579077]
 
