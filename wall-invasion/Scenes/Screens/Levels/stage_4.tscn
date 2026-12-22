@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://0xgsxd7mdw8p" path="res://Scenes/Walls/USE THESE BRICKS .tscn" id="1_xdf8k"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="2_wsb0v"]
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="3_h1yjs"]
-[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="5_q5a7l"]
+[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://LevelCreationToolKit/bounce_wall.tscn" id="5_q5a7l"]
 
 [node name="Stage 4" type="Node2D" unique_id=1821343383]
 

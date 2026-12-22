@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cx7jo54mqs8fg"]
+
+[ext_resource type="Texture2D" uid="uid://c6fsgqioshvxb" path="res://Assets/Sprites/UI Sprites/Barrier Vfinal maybe.png" id="1_i48dq"]
+
+[node name="Bounce Pad sprite" type="TextureRect" unique_id=1865941711]
+offset_right = 32.0
+offset_bottom = 32.0
+scale = Vector2(2.725, 2.725)
+texture = ExtResource("1_i48dq")

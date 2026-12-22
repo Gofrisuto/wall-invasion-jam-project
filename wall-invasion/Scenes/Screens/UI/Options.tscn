@@ -2,8 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="1_n7ja5"]
 [ext_resource type="Texture2D" uid="uid://daujfa5n84eq8" path="res://Assets/Sprites/UI Sprites/Brickwork.png" id="2_fsekl"]
+[ext_resource type="Script" uid="uid://dm8oc7iyixrth" path="res://Scenes/Screens/UI/Buttons.gd" id="2_fxyo5"]
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="3_fxyo5"]
-[ext_resource type="Script" uid="uid://c0dabwoi120mh" path="res://Scenes/Screens/UI/button.gd" id="3_n7ja5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nwrtl"]
 font_size = 53
@@ -31,7 +31,9 @@ size = Vector2(78, 42)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7nl4"]
 size = Vector2(335, 42)
 
-[node name="Options" type="Control" unique_id=356360045]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=795476719]
+
+[node name="Options" type="Control" parent="." unique_id=356360045]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,12 +41,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_n7ja5")
+script = ExtResource("2_fxyo5")
+main_menu_path = "res://Scenes/Screens/UI/Main Menu.tscn"
 
-[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("3_fxyo5")]
+[node name="CreatureRat" parent="Options" unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("3_fxyo5")]
 position = Vector2(583, 223)
 bounce_wall_container = NodePath("../Node2D")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=932966655]
+[node name="TextureRect" type="TextureRect" parent="Options" unique_id=932966655]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -55,7 +59,7 @@ texture = ExtResource("2_fsekl")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=1628226910]
+[node name="TextureRect2" type="TextureRect" parent="Options" unique_id=1628226910]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.438
@@ -68,7 +72,7 @@ expand_mode = 1
 stretch_mode = 4
 flip_h = true
 
-[node name="Control" type="Control" parent="." unique_id=1501374236]
+[node name="Control" type="Control" parent="Options" unique_id=1501374236]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,7 +80,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Control" type="Control" parent="Control" unique_id=34375334]
+[node name="Control" type="Control" parent="Options/Control" unique_id=34375334]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -84,7 +88,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/Control" unique_id=745273957]
+[node name="VBoxContainer" type="VBoxContainer" parent="Options/Control/Control" unique_id=745273957]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.403
@@ -98,7 +102,7 @@ offset_bottom = 29.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Options" type="Label" parent="Control/Control" unique_id=913502692]
+[node name="Options" type="Label" parent="Options/Control/Control" unique_id=913502692]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -112,7 +116,7 @@ grow_horizontal = 2
 text = "Options"
 label_settings = SubResource("LabelSettings_nwrtl")
 
-[node name="Music" type="Label" parent="Control/Control" unique_id=1227697471]
+[node name="Music" type="Label" parent="Options/Control/Control" unique_id=1227697471]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.032
@@ -124,7 +128,7 @@ offset_right = 169.0
 grow_vertical = 0
 text = "Music"
 
-[node name="HSlider" type="HSlider" parent="Control/Control/Music" unique_id=736962385]
+[node name="HSlider" type="HSlider" parent="Options/Control/Control/Music" unique_id=736962385]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.805
@@ -133,7 +137,7 @@ offset_right = 169.136
 offset_bottom = 16.0
 theme = SubResource("Theme_05o22")
 
-[node name="Sound Effects" type="Label" parent="Control/Control" unique_id=1414100978]
+[node name="Sound Effects" type="Label" parent="Options/Control/Control" unique_id=1414100978]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -146,7 +150,7 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Sound Effects"
 
-[node name="HSlider2" type="HSlider" parent="Control/Control/Sound Effects" unique_id=8885968]
+[node name="HSlider2" type="HSlider" parent="Options/Control/Control/Sound Effects" unique_id=8885968]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -159,57 +163,57 @@ grow_horizontal = 0
 grow_vertical = 0
 theme = SubResource("Theme_05o22")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=672414102]
+[node name="StaticBody2D" type="StaticBody2D" parent="Options" unique_id=672414102]
 visible = false
 position = Vector2(577, 264)
 collision_layer = 8
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2119540118]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=2119540118]
 position = Vector2(3, 0)
 shape = SubResource("RectangleShape2D_sgj1h")
 
-[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=1386841050]
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=1386841050]
 position = Vector2(-2, -128)
 shape = SubResource("RectangleShape2D_n7ja5")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=896137920]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=896137920]
 position = Vector2(-154, -83)
 shape = SubResource("RectangleShape2D_fsekl")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1410331555]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=1410331555]
 position = Vector2(-140, -44)
 shape = SubResource("RectangleShape2D_fxyo5")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=953546197]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=953546197]
 position = Vector2(-165, -125)
 shape = SubResource("RectangleShape2D_e4i5t")
 
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1355718921]
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=1355718921]
 position = Vector2(-177, -165)
 shape = SubResource("RectangleShape2D_larj5")
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=461223628]
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=461223628]
 position = Vector2(177, -164)
 shape = SubResource("RectangleShape2D_larj5")
 
-[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=303480122]
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=303480122]
 position = Vector2(163, -125)
 shape = SubResource("RectangleShape2D_larj5")
 
-[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=1706606056]
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=1706606056]
 position = Vector2(150, -84)
 shape = SubResource("RectangleShape2D_larj5")
 
-[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=432898183]
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=432898183]
 position = Vector2(137, -44)
 shape = SubResource("RectangleShape2D_larj5")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1380977634]
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Options/StaticBody2D" unique_id=1380977634]
 position = Vector2(5.5, -207)
 shape = SubResource("RectangleShape2D_s7nl4")
 
-[node name="Button" type="Button" parent="." unique_id=1113307938]
+[node name="Button" type="Button" parent="Options" unique_id=1113307938]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.231
@@ -224,8 +228,7 @@ grow_vertical = 0
 scale = Vector2(9.39, 9.39)
 theme_type_variation = &"BACKBUTTON"
 text = "Back"
-script = ExtResource("3_n7ja5")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1967032675]
+[node name="Node2D" type="Node2D" parent="Options" unique_id=1967032675]
 
-[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Options/Button" to="Options" method="_on_ToMainMenu_pressed"]

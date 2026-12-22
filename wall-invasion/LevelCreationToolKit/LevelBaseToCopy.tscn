@@ -1,24 +1,28 @@
 [gd_scene format=3 uid="uid://c18bpsc4j2iqg"]
 
 [ext_resource type="PackedScene" uid="uid://fc61hvke56s" path="res://LevelCreationToolKit/back_ground_bricks.tscn" id="1_frimd"]
+[ext_resource type="Script" uid="uid://d4joqemh774vf" path="res://Scripts/level.gd" id="1_ojbov"]
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="2_wrgjy"]
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="3_rl6wb"]
 [ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="4_wrgjy"]
 [ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="5_rl6wb"]
 [ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="6_15kxl"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="7_ojbov"]
+[ext_resource type="PackedScene" uid="uid://c64eje2vi3yx5" path="res://Bounce_Wall_Counter.tscn" id="9_q3xcq"]
 
-[node name="Node2D" type="Node2D" unique_id=127604156]
+[node name="Node2D" type="Node2D" unique_id=127604156 node_paths=PackedStringArray("start")]
+script = ExtResource("1_ojbov")
+start = NodePath("Start")
+path_to_itself = "res://LevelCreationToolKit/LevelBaseToCopy.tscn"
 
 [node name="BackGroundBricks" parent="." unique_id=290586695 instance=ExtResource("1_frimd")]
-tile_map_data = PackedByteArray()
 
-[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("2_wrgjy")]
+[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container", "camera") instance=ExtResource("2_wrgjy")]
 position = Vector2(137, -115)
 bounce_wall_container = NodePath("../RatsBarrierStash")
-
-[node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("3_rl6wb")]
-position = Vector2(-84, -30)
+camera = NodePath("../Camera2D")
+zoom = 2.5
+zoom_distance = 50.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1379272089]
 
@@ -30,7 +34,15 @@ position = Vector2(-84, -30)
 visible = false
 
 [node name="Barrier" parent="." unique_id=1849579144 instance=ExtResource("6_15kxl")]
-position = Vector2(135, -47)
+position = Vector2(137, 46)
 
 [node name="Base Cat" parent="Barrier" unique_id=2128339390 instance=ExtResource("7_ojbov")]
-position = Vector2(-63, 7)
+position = Vector2(-338, 14)
+
+[node name="Start" type="Node2D" parent="." unique_id=1157816941]
+position = Vector2(138, -10)
+
+[node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("3_rl6wb")]
+
+[node name="CanvasLayer" parent="." unique_id=974420266 node_paths=PackedStringArray("player") instance=ExtResource("9_q3xcq")]
+player = NodePath("../CreatureRat")

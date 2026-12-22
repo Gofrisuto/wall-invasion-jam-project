@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c64eje2vi3yx5"]
+
+[ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="1_dausy"]
+[ext_resource type="Script" uid="uid://clxd4surb0uog" path="res://bounce_wall_counter.gd" id="2_5463v"]
+[ext_resource type="PackedScene" uid="uid://cx7jo54mqs8fg" path="res://bounce_pad_sprite.tscn" id="2_t6rl5"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=974420266]
+script = ExtResource("2_5463v")
+BounceSpriteScene = ExtResource("2_t6rl5")
+
+[node name="Control" type="Control" parent="." unique_id=1671934769]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_dausy")
+
+[node name="Bounce Pad sprite" parent="Control" unique_id=1865941711 instance=ExtResource("2_t6rl5")]
+visible = false
+layout_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=713765753]
+layout_mode = 1
+offset_right = 221.0
+offset_bottom = 40.0
+
+[node name="Amount" type="Label" parent="Control/VBoxContainer" unique_id=1373213278]
+layout_mode = 2
+text = "Bounce Pads Left:"
+
+[node name="Rods" type="HBoxContainer" parent="Control" unique_id=2145206001]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 27.0
+offset_right = 41.0
+offset_bottom = 67.0

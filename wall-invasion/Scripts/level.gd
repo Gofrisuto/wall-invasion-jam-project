@@ -21,12 +21,12 @@ func _ready() -> void:
 	else:
 		start_pos = start.global_position
 		$CreatureRat.position = start_pos
-	
+
 	if end == null:
 		print("ERROR: no assigned end node in level")
 	else:
 		end_pos = end.global_position
-	
+
 	if path_to_itself.is_empty():
 		print("ERROR: level's path wasn't assigned to. 
 		Restart won't work")
@@ -34,4 +34,3 @@ func _ready() -> void:
 
 func restart(_body: Node2D = null) -> void:
 	$UI.restart(path_to_itself, restart_time)
-	

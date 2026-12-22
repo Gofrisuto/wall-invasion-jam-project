@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://uhlmggq40v55" path="res://Scenes/Screens/UI/novem___.ttf" id="1_74n68"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74n68"]
-bg_color = Color(1, 0.70980394, 0.4392157, 1)
+bg_color = Color(0.24313726, 0.13725491, 0.2784314, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4afxw"]
 bg_color = Color(0.7372549, 0.13333334, 0.13333334, 1)
@@ -65,7 +65,7 @@ TITLESCREEN/font_sizes/bold_font_size = 16
 TITLESCREEN/font_sizes/bold_italics_font_size = 16
 TITLESCREEN/font_sizes/italics_font_size = 16
 TITLESCREEN/font_sizes/mono_font_size = 16
-TITLESCREEN/font_sizes/normal_font_size = 128
+TITLESCREEN/font_sizes/normal_font_size = 79
 TITLESCREEN/icons/horizontal_rule = SubResource("DPITexture_74n68")
 TITLESCREEN/styles/normal = SubResource("StyleBoxFlat_jus6y")
 VBoxContainer/constants/separation = 10
