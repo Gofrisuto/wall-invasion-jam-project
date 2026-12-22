@@ -3,6 +3,7 @@ extends Node2D
 @export var start: Node2D
 @export var end: Node2D
 @export var path_to_itself: String
+@export var restart_time := 0.3
 
 var start_pos: Vector2
 var end_pos: Vector2
@@ -26,5 +27,5 @@ func _ready() -> void:
 
 
 func restart() -> void:
-	get_tree().change_scene_to_file(path_to_itself)
+	$UI.restart(path_to_itself, restart_time)
 	

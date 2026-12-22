@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dsqntjud3mm6o"]
+
+[ext_resource type="Script" uid="uid://dd6vcpinh3rw8" path="res://Scripts/end.gd" id="1_2h6of"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2nww"]
+size = Vector2(20, 64)
+
+[node name="End" type="Area2D" unique_id=108802965]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_2h6of")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2103457471]
+shape = SubResource("RectangleShape2D_q2nww")
+
+[node name="PlayerStopper" type="StaticBody2D" parent="." unique_id=1708998479]
+collision_layer = 64
+
+[node name="PlayerStopperCollision" type="CollisionShape2D" parent="PlayerStopper" unique_id=479684662]
+shape = SubResource("RectangleShape2D_q2nww")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

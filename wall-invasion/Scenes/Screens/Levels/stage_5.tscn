@@ -1,14 +1,18 @@
 [gd_scene format=4 uid="uid://bxll2uvtmnel8"]
 
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="1_62jc0"]
+[ext_resource type="Script" uid="uid://d4joqemh774vf" path="res://Scripts/level.gd" id="1_64u1v"]
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="2_ov308"]
 [ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="4_yprbf"]
 [ext_resource type="PackedScene" uid="uid://cblwpidxt16yg" path="res://Scenes/Screens/UI/rocket_alert.tscn" id="5_ov308"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="6_auphv"]
 [ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="7_a48al"]
 [ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="7_yprbf"]
+[ext_resource type="PackedScene" uid="uid://d715y0j04i" path="res://LevelCreationToolKit/ui.tscn" id="8_a48al"]
 
 [node name="Stage 5" type="Node2D" unique_id=1133796101]
+script = ExtResource("1_64u1v")
+path_to_itself = "res://Scenes/Screens/Levels/stage_5.tscn"
 
 [node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("1_62jc0")]
 position = Vector2(-215, -33)
@@ -53,17 +57,4 @@ tile_map_data = PackedByteArray("AAAAAAAAAgAAAAAAAAAAAAEAAgAAAAEAAAABAAAAAgABAAA
 [node name="Node2D" type="Node2D" parent="." unique_id=340491553]
 position = Vector2(-215, -33)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=425006402]
-
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1246077632]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=184957979]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="UI" parent="." unique_id=1447512991 instance=ExtResource("8_a48al")]

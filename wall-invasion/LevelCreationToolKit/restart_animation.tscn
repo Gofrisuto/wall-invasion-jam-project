@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://mgn7atu0euiu"]
+
+[ext_resource type="Texture2D" uid="uid://daujfa5n84eq8" path="res://Assets/Sprites/UI Sprites/Brickwork.png" id="1_2to5x"]
+
+[node name="RestartAnimation" type="TextureRect" unique_id=1619504613]
+visible = false
+offset_right = 256.0
+offset_bottom = 256.0
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("1_2to5x")
+stretch_mode = 4

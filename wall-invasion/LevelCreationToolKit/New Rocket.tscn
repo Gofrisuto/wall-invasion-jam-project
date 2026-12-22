@@ -81,7 +81,17 @@ b = Vector2(12, 5.684342e-14)
 b = Vector2(0, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5akww"]
-size = Vector2(20, 44.999992)
+size = Vector2(30, 44.999992)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ys76"]
+size = Vector2(18.999989, 44.999992)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_lunx2"]
+a = Vector2(-21, 0)
+b = Vector2(24, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e0rvi"]
+size = Vector2(15, 44)
 
 [node name="New Rocket" type="RigidBody2D" unique_id=2111958617]
 collision_layer = 2
@@ -96,11 +106,13 @@ sprite_frames = SubResource("SpriteFrames_vcqgg")
 autoplay = "default"
 
 [node name="WallCollisionNose" type="CollisionShape2D" parent="." unique_id=1721235358]
+visible = false
 position = Vector2(21, -5.684342e-14)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("SegmentShape2D_6ys76")
 
 [node name="WallCollisionHilt" type="CollisionShape2D" parent="." unique_id=1396087847]
+visible = false
 position = Vector2(19, -11)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("SegmentShape2D_3mwxu")
@@ -116,25 +128,44 @@ position = Vector2(-1.5000029, -9.411589e-06)
 rotation = -1.57079
 shape = SubResource("RectangleShape2D_5akww")
 
-[node name="UpperWingShape" type="CollisionPolygon2D" parent="EnemyScan" unique_id=32141610]
-position = Vector2(-8, -20)
-polygon = PackedVector2Array(9, 9, 9, 8, 4, 3, 2, 2, -1, 1, -4, 0, -9, -1, -20, -1, -20, 0, -11, 9)
-disabled = true
-
-[node name="UpperWingShape2" type="CollisionPolygon2D" parent="EnemyScan" unique_id=976612485]
-position = Vector2(-8, 20)
-polygon = PackedVector2Array(9, -9, 9, -8, 4, -3, 2, -2, -1, -1, -4, 0, -9, 1, -20, 1, -20, 0, -11, -9)
-disabled = true
-
 [node name="EnvironmentScan" type="Area2D" parent="." unique_id=1184678493]
 z_index = 4
 collision_layer = 2
 collision_mask = 8
 
 [node name="BodyShape" type="CollisionShape2D" parent="EnvironmentScan" unique_id=749400718]
-position = Vector2(-1.5000029, -9.411589e-06)
+position = Vector2(-1, 0)
 rotation = -1.57079
-shape = SubResource("RectangleShape2D_5akww")
+shape = SubResource("RectangleShape2D_6ys76")
+
+[node name="PlayerGround" type="StaticBody2D" parent="." unique_id=2064267681]
+collision_layer = 32
+
+[node name="RocketBack" type="CollisionShape2D" parent="PlayerGround" unique_id=939449194]
+z_index = 1079
+position = Vector2(0, -6.5)
+shape = SubResource("SegmentShape2D_lunx2")
+disabled = true
+
+[node name="PlayerMounter" type="Area2D" parent="." unique_id=1602558262]
+collision_layer = 0
+collision_mask = 128
+
+[node name="MountCheck" type="CollisionShape2D" parent="PlayerMounter" unique_id=1391572968]
+position = Vector2(2, -12.5)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_e0rvi")
+
+[node name="MountCooldown" type="Timer" parent="PlayerMounter" unique_id=1132022917]
+wait_time = 0.5
+one_shot = true
+
+[node name="InMount" type="Timer" parent="PlayerMounter" unique_id=1159815998]
+wait_time = 0.5
+one_shot = true
+
+[node name="MountPosition" type="Node2D" parent="PlayerMounter" unique_id=1227982402]
+position = Vector2(2, -23)
 
 [node name="Sfx" type="Node2D" parent="." unique_id=102546438]
 
@@ -142,6 +173,9 @@ shape = SubResource("RectangleShape2D_5akww")
 stream = ExtResource("4_e0rvi")
 pitch_scale = 0.5
 
-[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="rocket_dies"]
 [connection signal="body_entered" from="EnemyScan" to="." method="hit_enemy"]
 [connection signal="body_entered" from="EnvironmentScan" to="." method="rocket_explodes"]
+[connection signal="body_entered" from="PlayerMounter" to="." method="player_mount"]
+[connection signal="body_exited" from="PlayerMounter" to="." method="player_unmount"]
+[connection signal="timeout" from="PlayerMounter/MountCooldown" to="." method="can_mount_again"]
+[connection signal="timeout" from="PlayerMounter/InMount" to="." method="can_unmount"]

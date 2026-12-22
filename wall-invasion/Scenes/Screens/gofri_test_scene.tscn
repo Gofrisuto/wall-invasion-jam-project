@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="5_e3lef"]
 [ext_resource type="Texture2D" uid="uid://cxh07hwqemcof" path="res://Assets/Sprites/brick 1.png" id="5_mnvwe"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="6_e3lef"]
-[ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="8_3mwxu"]
+[ext_resource type="PackedScene" uid="uid://d715y0j04i" path="res://LevelCreationToolKit/ui.tscn" id="8_3mwxu"]
+[ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="9_6ys76"]
+[ext_resource type="PackedScene" uid="uid://dsqntjud3mm6o" path="res://LevelCreationToolKit/end.tscn" id="10_lunx2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2taxj"]
 texture = ExtResource("4_mnvwe")
@@ -514,16 +516,12 @@ sources/2 = SubResource("TileSetAtlasSource_e3lef")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mnvwe"]
 size = Vector2(20, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3lef"]
-size = Vector2(20, 111)
-
 [node name="GofriTestScene" type="Node2D" unique_id=1686406692 node_paths=PackedStringArray("start")]
 script = ExtResource("1_dhuqy")
 start = NodePath("Start")
 path_to_itself = "res://Scenes/Screens/gofri_test_scene.tscn"
 
 [node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container", "camera") instance=ExtResource("2_2taxj")]
-position = Vector2(-263, 130)
 walls = 4
 ground_pound_scale = 2
 bounce_wall_container = NodePath("../BounceWallContainer")
@@ -533,7 +531,7 @@ zoom_time = 0.15
 [node name="BounceWallContainer" type="Node2D" parent="." unique_id=1510579077]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=113100259]
-tile_map_data = PackedByteArray("AAD0/wsAAQAAAAAAAAD2/wsAAAAAAAEAAAD+/wsAAAAAAAEAAAAGAAsAAAABAAAAAADu/wsAAAABAAAAAAD1//T/AAAAAAEAADDt//T/AAAAAAEAADD9//T/AAAAAAAAAAAFAPT/AAABAAAAAAANAPT/AAAAAAEAAADr//j/AAAAAAEAADD1//7/AQAAAAAAAAD3//7/AQAAAAAAAAD5//7/AQAAAAAAAAD7//7/AQAAAAAAAAAOAAsAAAAAAAEAAAADAAUAAAAAAAEAAFADAAEAAAAAAAEAAFARAPr/AAAAAAEAAFATAAAAAAAAAAEAADDq/wUAAgAFAAEAAADr/wUAAgAGAAEAAADs/wUAAgAFAAEAAADt/wUAAgAGAAEAAADt/wQAAgAFAAEAAADu/wQAAgAGAAEAAADr/wQAAgAFAAEAAADs/wQAAgAGAAEAAADp/wQAAgAFAAEAAADq/wQAAgAGAAEAAADq/wMAAgAFAAEAAADr/wMAAgAGAAEAAADs/wMAAgAFAAEAAADt/wMAAgAGAAEAAADv/wQAAgAFAAEAAADw/wQAAgAGAAEAAADu/wUAAgAFAAEAAADv/wUAAgAGAAEAAADp/wIAAgAFAAEAAADq/wIAAgAGAAEAAADr/wIAAgAFAAEAAADs/wIAAgAGAAEAAADq/wEAAgAFAAEAAADr/wEAAgAGAAEAAADr/wAAAgAFAAEAAADs/wAAAgAGAAEAAADq////AgAFAAEAAADr////AgAGAAEAAADr//7/AgAFAAEAAADs//7/AgAGAAEAAADq//3/AgAFAAEAAADr//3/AgAGAAEAAADr//z/AgAFAAEAAADs//z/AgAGAAEAAADq//v/AgAFAAEAAADr//v/AgAGAAEAAADr//r/AgAFAAEAAADs//r/AgAGAAEAAADp//r/AgAFAAEAAADq//r/AgAGAAEAAADp//z/AgAFAAEAAADq//z/AgAGAAEAAADp//7/AgAFAAEAAADq//7/AgAGAAEAAADp/wAAAgAFAAEAAADq/wAAAgAGAAEAAADs/wEAAgAEAAIAAADs////AgAEAAIAAADs//3/AgAEAAIAAADs//v/AgAEAAIAAADj/wcAAAAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAD0/wsAAQAAAAAAAAD2/wsAAAAAAAEAAAD+/wsAAAAAAAEAAAAGAAsAAAABAAAAAADu/wsAAAABAAAAAAD1//T/AAAAAAEAADDt//T/AAAAAAEAADD9//T/AAAAAAAAAAAFAPT/AAABAAAAAAANAPT/AAAAAAEAAADr//j/AAAAAAEAADD1//7/AQAAAAAAAAD3//7/AQAAAAAAAAD5//7/AQAAAAAAAAD7//7/AQAAAAAAAAAOAAsAAAAAAAEAAAARAPr/AAAAAAEAAFATAAAAAAAAAAEAADDt/wQAAgAFAAEAAADu/wQAAgAGAAEAAADr/wQAAgAFAAEAAADs/wQAAgAGAAEAAADp/wQAAgAFAAEAAADq/wQAAgAGAAEAAADq/wMAAgAFAAEAAADr/wMAAgAGAAEAAADs/wMAAgAFAAEAAADt/wMAAgAGAAEAAADv/wQAAgAFAAEAAADw/wQAAgAGAAEAAADp/wIAAgAFAAEAAADq/wIAAgAGAAEAAADr/wIAAgAFAAEAAADs/wIAAgAGAAEAAADq/wEAAgAFAAEAAADr/wEAAgAGAAEAAADr/wAAAgAFAAEAAADs/wAAAgAGAAEAAADq////AgAFAAEAAADr////AgAGAAEAAADr//7/AgAFAAEAAADs//7/AgAGAAEAAADq//3/AgAFAAEAAADr//3/AgAGAAEAAADr//z/AgAFAAEAAADs//z/AgAGAAEAAADq//v/AgAFAAEAAADr//v/AgAGAAEAAADr//r/AgAFAAEAAADs//r/AgAGAAEAAADp//r/AgAFAAEAAADq//r/AgAGAAEAAADp//z/AgAFAAEAAADq//z/AgAGAAEAAADp//7/AgAFAAEAAADq//7/AgAGAAEAAADp/wAAAgAFAAEAAADq/wAAAgAGAAEAAADs/wEAAgAEAAIAAADs////AgAEAAIAAADs//3/AgAEAAIAAADs//v/AgAEAAIAAADj/wcAAAAAAAEAAAAQAAMAAgAAAAAAAAARAAMAAgABAAAAAAAQAAIAAgAAAAAAAAARAAIAAgABAAAAAAAOAAIAAgAAAAAAAAAPAAIAAgABAAAAAAAOAAMAAgAAAAAAAAAPAAMAAgABAAAAAAACAP//AgAAAAAAAAADAP//AgABAAAAAAA=")
 tile_set = SubResource("TileSet_x8twt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1804030672]
@@ -549,13 +547,11 @@ collision_layer = 64
 position = Vector2(-298, 128)
 shape = SubResource("RectangleShape2D_mnvwe")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Edges" unique_id=493978401]
-position = Vector2(298, 95.5)
-shape = SubResource("RectangleShape2D_e3lef")
-
 [node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("5_e3lef")]
-position = Vector2(-350, 123)
+position = Vector2(-354, 112)
 speed = 100
+
+[node name="UI" parent="." unique_id=1447512991 instance=ExtResource("8_3mwxu")]
 
 [node name="Base Cat" parent="." unique_id=254896528 instance=ExtResource("6_e3lef")]
 position = Vector2(-125, -76)
@@ -563,7 +559,12 @@ position = Vector2(-125, -76)
 [node name="Base Cat3" parent="." unique_id=927749415 instance=ExtResource("6_e3lef")]
 position = Vector2(174, -75)
 
-[node name="Base Cat2" parent="." unique_id=1439888966 instance=ExtResource("6_e3lef")]
-position = Vector2(-5, 65)
+[node name="Barrier" parent="." unique_id=1849579144 instance=ExtResource("9_6ys76")]
+position = Vector2(258, 110)
 
-[node name="PauseMenu" parent="." unique_id=1661142174 instance=ExtResource("8_3mwxu")]
+[node name="Base Cat2" parent="Barrier" unique_id=1439888966 instance=ExtResource("6_e3lef")]
+position = Vector2(-263, 6)
+
+[node name="End" parent="." unique_id=108802965 instance=ExtResource("10_lunx2")]
+position = Vector2(298, 110)
+next_scene_path = "res://Scenes/Screens/Levels/stage_5.tscn"
