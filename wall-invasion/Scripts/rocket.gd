@@ -48,9 +48,10 @@ func bounce_ended() -> void:
 
 func somethings_in_the_way(body: Node2D) -> void:
 	#print("something was in the way")
-	if body is TileMapLayer:
+	if body is TileMapLayer or body.get_collision_layer() != 16:
 		rocket_explodes()
 	else:
+		print(body.get_collision_layer())
 		body.da_cat_explodes()
 
 
