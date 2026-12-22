@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://4a320w58av8y"]
+
+[ext_resource type="Script" uid="uid://b20beheht1bsi" path="res://Scripts/global.gd" id="1_hgqti"]
+
+[node name="Global" type="Node" unique_id=846672298]
+script = ExtResource("1_hgqti")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=9673512]
+autoplay = true

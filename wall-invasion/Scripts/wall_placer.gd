@@ -34,27 +34,29 @@ func _ready() -> void:
 		Please asign a camera in the CreatureRat node")
 	else:
 		og_camera_position = camera.position
+		print(camera.position)
 		og_zoom =            camera.zoom
 
 
 func camera_zoom(zoom_in: bool) -> void:
 	var tween = get_tree().create_tween()
 	tween.set_parallel(true)
-	var camera_movement: Vector2
+	
 	var camera_destination: Vector2
 	var zoom_destination: Vector2
+	var vector_ratio: float = 1 - (og_zoom.x / $"..".zoom)
+	var camera_to_rat: Vector2 = global_position - og_camera_position
 	
 	if zoom_in:
-		camera_destination = global_position
+		camera_destination = og_camera_position + camera_to_rat * vector_ratio
 		zoom_destination = Vector2($"..".zoom, $"..".zoom)
 	else:
 		camera_destination = og_camera_position
 		zoom_destination = og_zoom
 	
-	camera_movement = position.move_toward(camera_destination, $"..".zoom_distance)
 	
 	tween.tween_property(camera, "zoom", zoom_destination, $"..".zoom_time)
-	tween.tween_property(camera, "position", camera_movement, $"..".zoom_time)
+	tween.tween_property(camera, "position", camera_destination, $"..".zoom_time)
 
 
 
@@ -83,7 +85,6 @@ func wall_placement() -> void:
 				bounce_wall_container.add_child($GhostWall.placed_wall())
 				$"..".walls -= 1
 				exit_wall_placement()
-				#print(walls)
 		else:
 			for wall in overlapping_walls:
 				wall.queue_free()

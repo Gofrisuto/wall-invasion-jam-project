@@ -33,7 +33,7 @@ var has_played_walk_sfx := false
 @export var midair_velocity_range: int = 50
 @export var slow_down: float = 0.5
 @export var zoom: float
-@export var zoom_distance: float
+#@export var zoom_distance: float
 @export var zoom_time: float = 0.5
 
 
@@ -168,3 +168,12 @@ func _process(_delta: float) -> void:
 
 func walk_sfx_timer() -> void:
 	has_played_walk_sfx = false
+
+
+func hit_rocket(body: Node2D) -> void:
+	print("premount")
+	var rat_is_above = position.y < body.position.y
+	var rocket_is_vertical = (body.rotation == PI) or (body.rotation == 0)
+	if rat_is_above and rocket_is_vertical:
+		print("mount")
+		$".".call_deferred("reparent", body)
