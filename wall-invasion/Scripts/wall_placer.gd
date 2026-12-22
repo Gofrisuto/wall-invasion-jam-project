@@ -34,6 +34,7 @@ func _ready() -> void:
 		Please asign a camera in the CreatureRat node")
 	else:
 		og_camera_position = camera.position
+		print(camera.position)
 		og_zoom =            camera.zoom
 
 
@@ -47,11 +48,16 @@ func camera_zoom(zoom_in: bool) -> void:
 	if zoom_in:
 		camera_destination = global_position
 		zoom_destination = Vector2($"..".zoom, $"..".zoom)
+		print($"..".zoom_distance)
+		camera_movement = camera.position.move_toward(camera_destination, $"..".zoom_distance)
+		print(camera_movement)
 	else:
 		camera_destination = og_camera_position
+		print(camera_destination)
 		zoom_destination = og_zoom
+		camera_movement = og_camera_position
 	
-	camera_movement = position.move_toward(camera_destination, $"..".zoom_distance)
+	
 	
 	tween.tween_property(camera, "zoom", zoom_destination, $"..".zoom_time)
 	tween.tween_property(camera, "position", camera_movement, $"..".zoom_time)
