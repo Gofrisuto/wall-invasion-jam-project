@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dylwc04ey22m5"]
 
+[ext_resource type="Script" uid="uid://d4joqemh774vf" path="res://Scripts/level.gd" id="1_sfi0d"]
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="4_8xdco"]
 [ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="5_ihyuj"]
 [ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="6_prpgf"]
@@ -8,14 +9,17 @@
 [ext_resource type="PackedScene" uid="uid://fc61hvke56s" path="res://LevelCreationToolKit/back_ground_bricks.tscn" id="8_sfi0d"]
 [ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="9_xubx1"]
 
-[node name="Stage 1 Remake" type="Node2D" unique_id=1507185809]
+[node name="Stage 1 Remake" type="Node2D" unique_id=1507185809 node_paths=PackedStringArray("start")]
+script = ExtResource("1_sfi0d")
+start = NodePath("Start")
+path_to_itself = "res://Scenes/Screens/Levels/stage_1_remake.tscn"
 
 [node name="bounceWalls" type="Node2D" parent="." unique_id=906264103 groups=["bounceWallContainer"]]
 
 [node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("4_8xdco")]
 z_index = 3
 position = Vector2(-159, -50)
-speed = 50
+speed = 100
 
 [node name="Small Bricks" parent="." unique_id=290586695 instance=ExtResource("5_ihyuj")]
 z_index = 4
@@ -37,8 +41,12 @@ tile_map_data = PackedByteArray("AAD2//z/AgAAAAAAAAD2//3/AgAAAAEAAAD3//z/AgABAAA
 [node name="Node2D" parent="." unique_id=1661142174 instance=ExtResource("9_xubx1")]
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=889580522]
-position = Vector2(2, -163)
 
-[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container") instance=ExtResource("7_mrj4u")]
+[node name="CreatureRat" parent="." unique_id=1064230018 node_paths=PackedStringArray("bounce_wall_container", "camera") instance=ExtResource("7_mrj4u")]
 position = Vector2(37, -186)
 bounce_wall_container = NodePath("../Node2D2")
+camera = NodePath("../Camera2D")
+zoom = 2.0
+
+[node name="Start" type="Node2D" parent="." unique_id=1248459738]
+position = Vector2(53, -62)
