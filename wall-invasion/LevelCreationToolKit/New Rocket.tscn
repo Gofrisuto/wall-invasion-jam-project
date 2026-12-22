@@ -84,6 +84,7 @@ b = Vector2(0, 22)
 size = Vector2(20, 44.999992)
 
 [node name="New Rocket" type="RigidBody2D" unique_id=2111958617]
+z_index = 10
 collision_layer = 2
 collision_mask = 4
 gravity_scale = 0.0
