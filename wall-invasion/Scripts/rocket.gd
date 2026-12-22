@@ -16,10 +16,14 @@ func _physics_process(delta: float) -> void:
 			bouncing(collision)
 
 
+func _process(_delta: float) -> void:
+	pass
+
+
 func bouncing(collision: KinematicCollision2D) -> void:
 	$WallCollisionNose.disabled = true
 	$WallCollisionHilt.disabled = true
-	$HitScan.set_deferred("monitoring", false)
+	$EnvironmentScan.set_deferred("monitoring", false)
 	var tween = get_tree().create_tween()
 	tween.finished.connect(bounce_ended)
 	
@@ -43,23 +47,13 @@ func bouncing(collision: KinematicCollision2D) -> void:
 func bounce_ended() -> void:
 	$WallCollisionNose.disabled = false
 	$WallCollisionHilt.disabled = false
-	$HitScan.set_deferred("monitoring", true)
+	$EnvironmentScan.set_deferred("monitoring", true)
 
 
-func somethings_in_the_way(body: Node2D) -> void:
-	#print("something was in the way")
-	if body is TileMapLayer or body.get_collision_layer() != 16:
-	
-		rocket_explodes()
-	else:
-		print(body.get_collision_layer())
-		body.da_cat_explodes()
-
-
-func rocket_explodes() -> void:
+func rocket_explodes(_body: Node2D) -> void:
 	#print("explosion started")
 	speed = 0
-	$HitScan.set_deferred("monitoring", false)
+	$EnvironmentScan.set_deferred("monitoring", false)
 	$AnimatedSprite2D.position = Vector2.ZERO #rocket animation needs it to be at y=7.5
 	$AnimatedSprite2D.play("explosion")
 	$Sfx/ExplosionSfx.play()
@@ -69,3 +63,8 @@ func rocket_explodes() -> void:
 func rocket_dies() -> void:
 	if can_die:
 		$".".owner.restart()
+
+
+func hit_enemy(body: Node2D) -> void:
+	body.da_cat_explodes()
+	
