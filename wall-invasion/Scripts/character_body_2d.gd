@@ -21,6 +21,7 @@ var was_in_air := true
 
 @export_subgroup("references")
 @export var bounce_wall_container: Node2D
+@export var camera: Camera2D
 @export var ground_hitbox: CollisionShape2D
 @export var jump_hitbox: CollisionShape2D
 @export var jump_mid_hitbox: CollisionShape2D
@@ -30,6 +31,10 @@ var has_played_walk_sfx := false
 
 @export_subgroup("other options")
 @export var midair_velocity_range: int = 50
+@export var slow_down: float = 0.5
+@export var zoom: float
+@export var zoom_distance: float
+@export var zoom_time: float = 0.5
 
 
 func jump(delta: float) -> void:

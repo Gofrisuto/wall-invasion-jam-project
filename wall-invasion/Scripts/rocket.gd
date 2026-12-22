@@ -1,17 +1,10 @@
 extends RigidBody2D
 
 @export var speed: int
+@export var bounce_speed: float = 4
+@export var squash: float = 0.5
 var direction := Vector2.RIGHT
-var death: Signal
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+var can_die := false
 
 
 func _physics_process(delta: float) -> void:
@@ -21,20 +14,56 @@ func _physics_process(delta: float) -> void:
 		
 		if collided.is_in_group("bounceWall"):
 			bouncing(collision)
-		
-	elif $WallCollision.disabled:
-		$WallCollision.disabled = false
 
 
 func bouncing(collision: KinematicCollision2D) -> void:
-	$WallCollision.disabled = true
+	$WallCollisionNose.disabled = true
+	$WallCollisionHilt.disabled = true
+	$HitScan.set_deferred("monitoring", false)
+	var tween = get_tree().create_tween()
+	tween.finished.connect(bounce_ended)
 	
 	var normal = collision.get_normal()
 	direction = direction.bounce(normal)
 	
 	var distace_from_object: Vector2 = collision.get_position() - position
-	var displacement = distace_from_object + distace_from_object.bounce(normal)
+	var time = distace_from_object.length() / (speed * bounce_speed)
+	var to_bouncewall = collision.get_position()
+	var off_bouncewall = to_bouncewall + distace_from_object.bounce(normal)
 	
-	#position += displacement
-	move_and_collide(displacement)
-	rotation = direction.angle()
+	tween.tween_property($".", "position", to_bouncewall, time)
+	tween.parallel().tween_property($AnimatedSprite2D, "scale", Vector2(squash, 1), time)
+	
+	tween.tween_property($".", "rotation", direction.angle(), 0)
+	
+	tween.tween_property($".", "position", off_bouncewall, time)
+	tween.parallel().tween_property($AnimatedSprite2D, "scale", Vector2(1, 1), time)
+
+
+func bounce_ended() -> void:
+	$WallCollisionNose.disabled = false
+	$WallCollisionHilt.disabled = false
+	$HitScan.set_deferred("monitoring", true)
+
+
+func somethings_in_the_way(body: Node2D) -> void:
+	#print("something was in the way")
+	if body is TileMapLayer:
+		rocket_explodes()
+	else:
+		body.da_cat_explodes()
+
+
+func rocket_explodes() -> void:
+	#print("explosion started")
+	speed = 0
+	$HitScan.set_deferred("monitoring", false)
+	$AnimatedSprite2D.position = Vector2.ZERO #rocket animation needs it to be at y=7.5
+	$AnimatedSprite2D.play("explosion")
+	$Sfx/ExplosionSfx.play()
+	can_die = true
+
+
+func rocket_dies() -> void:
+	if can_die:
+		$".".owner.restart()

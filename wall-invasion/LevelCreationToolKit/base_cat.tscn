@@ -2,7 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://denhsxqhyvh2s" path="res://Assets/Sprites/Aliens Sprite Sheet.png" id="1_5qt1d"]
 [ext_resource type="Script" uid="uid://cp6fo0ito48ov" path="res://Scenes/Entities/base_cat.gd" id="1_mwdc1"]
-[ext_resource type="Texture2D" uid="uid://bio8wevq8chap" path="res://Assets/Sprites/place holder splosion.png" id="2_ely3b"]
+[ext_resource type="Texture2D" uid="uid://dh2qsiyk20toq" path="res://Assets/Sprites/Explosion Sprite Sheet.png" id="2_iyuws"]
+[ext_resource type="AudioStream" uid="uid://yuprsfhbbbom" path="res://Assets/Sfx/explosion_placeholder.wav" id="4_82wjk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwdc1"]
+size = Vector2(31, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82wjk"]
+atlas = ExtResource("2_iyuws")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6tw5"]
+atlas = ExtResource("2_iyuws")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3onju"]
+atlas = ExtResource("2_iyuws")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sg1lo"]
 atlas = ExtResource("1_5qt1d")
@@ -24,9 +40,15 @@ region = Rect2(96, 0, 32, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_ely3b")
+"texture": SubResource("AtlasTexture_82wjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p6tw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3onju")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Explosion",
 "speed": 5.0
 }, {
@@ -48,25 +70,22 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwdc1"]
-size = Vector2(31, 30)
-
-[node name="Base Cat" type="Node2D" unique_id=2128339390]
+[node name="Base Cat" type="StaticBody2D" unique_id=254896528]
+collision_layer = 16
+collision_mask = 24
 script = ExtResource("1_mwdc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1335836405]
+position = Vector2(-0.5, -17)
+shape = SubResource("RectangleShape2D_mwdc1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1536438731]
 sprite_frames = SubResource("SpriteFrames_f6s5v")
 animation = &"Hover"
 autoplay = "Hover"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=608979817]
-visible = false
-z_index = 2
-collision_layer = 0
-collision_mask = 2
+[node name="ExplosionSfx" type="AudioStreamPlayer" parent="." unique_id=2143815934]
+stream = ExtResource("4_82wjk")
+volume_db = -2.18
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1335836405]
-position = Vector2(-0.5, -17)
-shape = SubResource("RectangleShape2D_mwdc1")
-
-[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="then_fucking_dies"]
