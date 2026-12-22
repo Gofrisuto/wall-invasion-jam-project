@@ -193,6 +193,9 @@ max_cayote_time = 0.2
 ground_hitbox = NodePath("GroundCollision")
 jump_hitbox = NodePath("JumpCollision")
 jump_mid_hitbox = NodePath("JumpMidCollision")
+zoom = 2.7
+zoom_distance = 100.0
+zoom_time = 0.2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=505067102]
 z_index = 1

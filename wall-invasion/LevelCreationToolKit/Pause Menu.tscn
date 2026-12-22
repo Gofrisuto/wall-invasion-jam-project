@@ -3,19 +3,18 @@
 [ext_resource type="Script" uid="uid://cn11shg0lxy3n" path="res://Scenes/Screens/UI/pause_menu.gd" id="1_aprft"]
 [ext_resource type="Texture2D" uid="uid://d3soasbeuojqw" path="res://Assets/Sprites/UI Sprites/Pause.png" id="2_sqb38"]
 [ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="3_yqygr"]
-[ext_resource type="Script" uid="uid://c0dabwoi120mh" path="res://Scenes/Screens/UI/button.gd" id="4_gfp8e"]
 
-[node name="Node2D" type="CanvasLayer" unique_id=1661142174]
+[node name="PauseMenu" type="CanvasLayer" unique_id=1661142174]
 process_mode = 3
 script = ExtResource("1_aprft")
+main_menu_path = "res://Scenes/Screens/UI/Main Menu.tscn"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1565497867]
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.80784315, 0.74509805, 0.84313726, 0.18039216)
 
-[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1779308341]
-layout_mode = 1
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1779308341]
 anchors_preset = -1
 anchor_left = 0.421
 anchor_top = 0.363
@@ -29,7 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_sqb38")
 
-[node name="Main Menu" type="Button" parent="ColorRect/TextureRect" unique_id=2093410099]
+[node name="Main Menu" type="Button" parent="TextureRect" unique_id=2093410099]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -50,4 +49,5 @@ theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Main Menu"
-script = ExtResource("4_gfp8e")
+
+[connection signal="pressed" from="TextureRect/Main Menu" to="." method="to_main_menu"]
