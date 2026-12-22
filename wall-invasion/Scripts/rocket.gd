@@ -75,19 +75,19 @@ func player_mount(body: Node2D) -> void:
 	var rat_is_above = body.position.y < position.y
 	var rocket_is_vertical = direction.y == 0
 	if rat_is_above and rocket_is_vertical:
-		player.position = $PlayerMounter/MountPosition.global_position
-		$PlayerGround/RocketBack.set_deferred("disabled", false)
+		player.position = $Vizelvalaszto/PlayerMounter/MountPosition.global_position
+		$Vizelvalaszto/PlayerMounter/PlayerGround/RocketBack.set_deferred("disabled", false)
 		print("mounted")
-		player.call_deferred("reparent", $".")
-		$PlayerMounter/InMount.start()
+		player.call_deferred("reparent", $Vizelvalaszto/PlayerMounter)
+		$Vizelvalaszto/PlayerMounter/InMount.start()
 
 
 func player_unmount(_body: Node2D) -> void:
 	#print(body.name)
-	if player_mounted:
+	if player_mounted or direction.y != 0:
 		player_mounted = false
 		player.call_deferred("reparent", $".".owner)
-		$PlayerGround/RocketBack.set_deferred("disabled", true)
+		$Vizelvalaszto/PlayerMounter/PlayerGround/RocketBack.set_deferred("disabled", true)
 		print("unmounted")
 
 

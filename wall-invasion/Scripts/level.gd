@@ -6,6 +6,8 @@ extends Node2D
 @export var end: Node2D
 @export var path_to_itself: String
 @export var restart_time := 0.3
+@export var is_tutorial := false
+var is_menu = false
 
 var start_pos: Vector2
 var end_pos: Vector2
@@ -30,6 +32,6 @@ func _ready() -> void:
 		Restart won't work")
 
 
-func restart() -> void:
+func restart(_body: Node2D = null) -> void:
 	$UI.restart(path_to_itself, restart_time)
 	
