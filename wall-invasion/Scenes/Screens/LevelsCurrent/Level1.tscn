@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="6_nfqjy"]
 [ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="7_lfdxm"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="8_l2vo6"]
+[ext_resource type="PackedScene" uid="uid://c64eje2vi3yx5" path="res://Bounce_Wall_Counter.tscn" id="9_lib5o"]
 
 [node name="Node2D" type="Node2D" unique_id=127604156 node_paths=PackedStringArray("start")]
 script = ExtResource("1_6lahf")
@@ -47,3 +48,6 @@ position = Vector2(-235, 176)
 [node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("4_xoq5n")]
 position = Vector2(-344, 177)
 speed = 50
+
+[node name="CanvasLayer" parent="." unique_id=974420266 node_paths=PackedStringArray("player") instance=ExtResource("9_lib5o")]
+player = NodePath("../CreatureRat")

@@ -2,13 +2,21 @@
 
 [ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="1_g1wnx"]
 [ext_resource type="PackedScene" uid="uid://ckc47g814urug" path="res://Scenes/Screens/UI/Button.tscn" id="2_g1wnx"]
-[ext_resource type="Texture2D" uid="uid://daujfa5n84eq8" path="res://Assets/Sprites/UI Sprites/Brickwork.png" id="2_msga3"]
-[ext_resource type="Script" uid="uid://bcg10rrhfga5p" path="res://Scenes/Screens/UI/exit button.gd" id="4_2rpni"]
-[ext_resource type="Script" uid="uid://d08sb2td1wkn" path="res://Scenes/Screens/UI/ToControls.gd" id="4_10xm3"]
-[ext_resource type="Texture2D" uid="uid://dqbg8pigkywpc" path="res://Assets/Sprites/UI Sprites/Cat Alien beeeg.png" id="4_msga3"]
-[ext_resource type="Script" uid="uid://cduo83eyvue47" path="res://Scenes/Screens/UI/ToOptions.gd" id="4_sbv7t"]
+[ext_resource type="Script" uid="uid://dm8oc7iyixrth" path="res://Scenes/Screens/UI/Buttons.gd" id="2_qjqct"]
+[ext_resource type="Texture2D" uid="uid://shvjyae1iqiw" path="res://Assets/Sprites/UI Sprites/Main menu larger.png" id="4_msga3"]
+[ext_resource type="Texture2D" uid="uid://bt10ekcbu2oee" path="res://Assets/Sprites/Clean brick.png" id="5_2rpni"]
 
-[node name="Control" type="Control" unique_id=1465886646]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7uio1"]
+bg_color = Color(0.7372549, 0.13333334, 0.13333334, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.49411765, 0.49411765, 0.56078434, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=90047984]
+
+[node name="Control" type="Control" parent="." unique_id=1465886646]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,82 +24,95 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_g1wnx")
+script = ExtResource("2_qjqct")
+game_path = "res://Scenes/Screens/LevelsCurrent/Level1.tscn"
+controls_path = "res://Scenes/Screens/UI/controls.tscn"
+options_path = "res://Scenes/Screens/UI/Options.tscn"
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=265714821]
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1857216184]
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_msga3")
-expand_mode = 1
-stretch_mode = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_7uio1")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1857216184]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1458981555]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer" unique_id=1458981555]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 
-[node name="Title Screen" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=363934874]
+[node name="Title Screen" type="RichTextLabel" parent="Control/PanelContainer/VBoxContainer" unique_id=363934874]
 layout_mode = 2
 theme_type_variation = &"TITLESCREEN"
 bbcode_enabled = true
-text = "Rat Pun"
+text = "Rat Rocket Rider"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Level Select" parent="PanelContainer/VBoxContainer" unique_id=1524563593 instance=ExtResource("2_g1wnx")]
+[node name="Play" parent="Control/PanelContainer/VBoxContainer" unique_id=1524563593 instance=ExtResource("2_g1wnx")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Options" parent="PanelContainer/VBoxContainer" unique_id=1903871471 instance=ExtResource("2_g1wnx")]
+[node name="Options" parent="Control/PanelContainer/VBoxContainer" unique_id=1903871471 instance=ExtResource("2_g1wnx")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Options"
-script = ExtResource("4_sbv7t")
 
-[node name="Controls" parent="PanelContainer/VBoxContainer" unique_id=1239094331 instance=ExtResource("2_g1wnx")]
+[node name="Controls" parent="Control/PanelContainer/VBoxContainer" unique_id=1239094331 instance=ExtResource("2_g1wnx")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Controls"
-script = ExtResource("4_10xm3")
 
-[node name="Exit" parent="PanelContainer/VBoxContainer" unique_id=2087607798 instance=ExtResource("2_g1wnx")]
+[node name="Exit" parent="Control/PanelContainer/VBoxContainer" unique_id=2087607798 instance=ExtResource("2_g1wnx")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Exit"
-script = ExtResource("4_2rpni")
 
-[node name="CatAlienBeeeg" type="Sprite2D" parent="." unique_id=2143269201]
-position = Vector2(572, 474)
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=214201588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("4_msga3")
+stretch_mode = 5
 
-[node name="CatAlienBeeeg2" type="Sprite2D" parent="." unique_id=1938708546]
-position = Vector2(678, 445)
-texture = ExtResource("4_msga3")
+[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=1705123762]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 169.0
+offset_right = 127.0
+offset_bottom = 233.0
+texture = ExtResource("5_2rpni")
 
-[node name="CatAlienBeeeg3" type="Sprite2D" parent="." unique_id=2004311398]
-position = Vector2(666, 164)
-scale = Vector2(2.7931035, 2.910959)
-texture = ExtResource("4_msga3")
+[node name="TextureRect3" type="TextureRect" parent="Control" unique_id=1906624768]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 172.0
+offset_right = 450.0
+offset_bottom = 236.0
+texture = ExtResource("5_2rpni")
 
-[node name="CatAlienBeeeg4" type="Sprite2D" parent="." unique_id=101657084]
-position = Vector2(593, 349)
-texture = ExtResource("4_msga3")
+[node name="TextureRect4" type="TextureRect" parent="Control" unique_id=943523205]
+layout_mode = 0
+offset_left = 503.00003
+offset_top = 167.0
+offset_right = 631.0
+offset_bottom = 231.0
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("5_2rpni")
 
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Options" to="PanelContainer/VBoxContainer/Options" method="_on_pressed"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Controls" to="PanelContainer/VBoxContainer/Controls" method="_on_pressed"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Exit" to="PanelContainer/VBoxContainer/Exit" method="_on_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/VBoxContainer/Play" to="Control" method="_on_play_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/VBoxContainer/Options" to="Control" method="_on_options_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/VBoxContainer/Controls" to="Control" method="_on_controls_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/VBoxContainer/Exit" to="Control" method="_on_exit"]

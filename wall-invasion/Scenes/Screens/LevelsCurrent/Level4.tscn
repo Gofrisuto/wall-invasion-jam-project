@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d4joqemh774vf" path="res://Scripts/level.gd" id="1_vxexo"]
 [ext_resource type="PackedScene" uid="uid://fc61hvke56s" path="res://LevelCreationToolKit/back_ground_bricks.tscn" id="2_qbi8m"]
+[ext_resource type="PackedScene" uid="uid://c64eje2vi3yx5" path="res://Bounce_Wall_Counter.tscn" id="2_w2oee"]
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="3_vtwvi"]
 [ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="4_myjxp"]
 [ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="5_bc7xp"]
@@ -21,8 +22,8 @@ position = Vector2(132, -213)
 walls = 8
 bounce_wall_container = NodePath("../RatsBarrierStash")
 camera = NodePath("../Camera2D")
-zoom = 2.5
-zoom_distance = 50.0
+zoom = 1.0
+zoom_distance = 0.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1379272089]
 
@@ -53,5 +54,9 @@ position = Vector2(-262, 224)
 position = Vector2(-402, -101)
 
 [node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("8_q3mhn")]
+z_index = 10
 position = Vector2(-519, -127)
-speed = 75
+speed = 23
+
+[node name="Control" parent="." unique_id=1671934769 node_paths=PackedStringArray("player") instance=ExtResource("2_w2oee")]
+player = NodePath("../CreatureRat")

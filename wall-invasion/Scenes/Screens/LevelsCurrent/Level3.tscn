@@ -4,11 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://fc61hvke56s" path="res://LevelCreationToolKit/back_ground_bricks.tscn" id="2_f5hj3"]
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="3_s62rg"]
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="4_lhpp1"]
-[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="5_m0a6p"]
+[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://LevelCreationToolKit/bounce_wall.tscn" id="5_m0a6p"]
 [ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="5_x827i"]
 [ext_resource type="PackedScene" uid="uid://pwlr0o6du54m" path="res://LevelCreationToolKit/Pause Menu.tscn" id="6_yqyps"]
 [ext_resource type="PackedScene" uid="uid://k0777ksx8jb6" path="res://LevelCreationToolKit/Barrier Done maybe.tscn" id="7_dh3n7"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="8_y0you"]
+[ext_resource type="PackedScene" uid="uid://c64eje2vi3yx5" path="res://Bounce_Wall_Counter.tscn" id="10_3qwp8"]
 
 [node name="Node2D" type="Node2D" unique_id=127604156 node_paths=PackedStringArray("start")]
 script = ExtResource("1_qo3ki")
@@ -56,5 +57,9 @@ rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="New Rocket" parent="." unique_id=2111958617 instance=ExtResource("4_lhpp1")]
+z_index = 10
 position = Vector2(-319, -6)
 speed = 100
+
+[node name="CanvasLayer" parent="." unique_id=974420266 node_paths=PackedStringArray("player") instance=ExtResource("10_3qwp8")]
+player = NodePath("../CreatureRat")
