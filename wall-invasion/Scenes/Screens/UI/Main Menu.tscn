@@ -61,6 +61,7 @@ size_flags_vertical = 4
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("1_g1wnx")
 text = "Options"
 
 [node name="Controls" parent="Control/PanelContainer/VBoxContainer" unique_id=1239094331 instance=ExtResource("2_g1wnx")]

@@ -3,11 +3,44 @@
 [ext_resource type="PackedScene" uid="uid://mgn7atu0euiu" path="res://LevelCreationToolKit/restart_animation.tscn" id="1_6siq7"]
 [ext_resource type="Script" uid="uid://duisuvtjorhrr" path="res://LevelCreationToolKit/ui.gd" id="1_dyqe7"]
 [ext_resource type="PackedScene" uid="uid://cx0msjhaboi7w" path="res://Scenes/Entities/AidObjects/gofri_pause.tscn" id="2_xevdj"]
+[ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="4_vhcgf"]
+[ext_resource type="PackedScene" uid="uid://cx7jo54mqs8fg" path="res://bounce_pad_sprite.tscn" id="5_govgo"]
 
 [node name="UI" type="CanvasLayer" unique_id=1447512991]
 process_mode = 3
 script = ExtResource("1_dyqe7")
+BounceSpriteScene = ExtResource("5_govgo")
 
 [node name="RestartAnimation" parent="." unique_id=1619504613 instance=ExtResource("1_6siq7")]
+z_index = 10
 
 [node name="GofriPause" parent="." unique_id=513257415 instance=ExtResource("2_xevdj")]
+
+[node name="Control" type="Control" parent="." unique_id=1148152696]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_vhcgf")
+
+[node name="Bounce Pad sprite" parent="Control" unique_id=1865941711 instance=ExtResource("5_govgo")]
+visible = false
+layout_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=160055914]
+layout_mode = 1
+offset_right = 221.0
+offset_bottom = 40.0
+
+[node name="Amount" type="Label" parent="Control/VBoxContainer" unique_id=933109522]
+layout_mode = 2
+text = "Bounce Pads Left:"
+
+[node name="Rods" type="HBoxContainer" parent="Control" unique_id=1883395339]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 27.0
+offset_right = 41.0
+offset_bottom = 67.0

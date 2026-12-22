@@ -1,10 +1,17 @@
 extends CanvasLayer
 
+@export var BounceSpriteScene: PackedScene
+@export var player: Node2D
+var displayedWalls
 
 func _ready() -> void:
 	if true:
 		after_restart()
+	_reDraw()
 
+func _process(delta: float) -> void:
+	if player.walls != displayedWalls:
+		_reDraw()
 
 func after_restart() -> void:
 	var old_rect_pos = Vector2(0, 650)
@@ -29,3 +36,13 @@ func restart(path: String, time: float) -> void:
 func restart_finished(path: String) -> void:
 	Global.just_died = true
 	get_tree().change_scene_to_file(path)
+	
+	
+func _reDraw()->void:
+	
+	for child in $Control/Rods.get_children():
+		child.queue_free()
+	displayedWalls = player.walls
+	for walls in player.walls:
+		var BounceSprite = BounceSpriteScene.instantiate()
+		$Control/Rods.add_child(BounceSprite)

@@ -17,5 +17,6 @@ func _on_controls_pressed() ->void:
 	
 func _on_ToMainMenu_pressed() ->void:
 	get_tree().change_scene_to_file(main_menu_path)
+	
 func _on_exit() ->void:
 	get_tree().quit()
