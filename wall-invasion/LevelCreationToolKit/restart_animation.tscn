@@ -4,9 +4,8 @@
 
 [node name="RestartAnimation" type="TextureRect" unique_id=1619504613]
 visible = false
-offset_top = 650.0
 offset_right = 256.0
-offset_bottom = 906.0
+offset_bottom = 256.0
 scale = Vector2(4.5, 4.5)
 texture = ExtResource("1_2to5x")
 stretch_mode = 4

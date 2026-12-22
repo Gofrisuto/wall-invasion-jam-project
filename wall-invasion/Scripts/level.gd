@@ -3,7 +3,7 @@ extends Node2D
 @export var start: Node2D
 @export var end: Node2D
 @export var path_to_itself: String
-@export var restart_time: float
+@export var restart_time := 0.3
 
 var start_pos: Vector2
 var end_pos: Vector2

@@ -2,12 +2,12 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	if Global.just_died:
+	if true:
 		after_restart()
 
 
 func after_restart() -> void:
-	var old_rect_pos = $RestartAnimation.position
+	var old_rect_pos = Vector2(0, 650)
 	$RestartAnimation.position = Vector2.ZERO
 	$RestartAnimation.visible = true
 	

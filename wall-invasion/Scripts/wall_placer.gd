@@ -85,7 +85,6 @@ func wall_placement() -> void:
 				bounce_wall_container.add_child($GhostWall.placed_wall())
 				$"..".walls -= 1
 				exit_wall_placement()
-				#print(walls)
 		else:
 			for wall in overlapping_walls:
 				wall.queue_free()

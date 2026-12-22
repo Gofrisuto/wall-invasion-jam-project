@@ -7,13 +7,8 @@ extends StaticBody2D
 
 # Called when the node enters the scene tree for the first time.
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var catCount = $".".get_child_count()
 	
 	if catCount == 5:
 		$AnimationPlayer.play("Barrier dies")
-
-
-	
-	
-	

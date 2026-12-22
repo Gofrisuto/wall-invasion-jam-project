@@ -5,6 +5,8 @@ extends RigidBody2D
 @export var squash: float = 0.5
 var direction := Vector2.RIGHT
 var can_die := false
+var player_mounted := false
+var player
 
 
 func _physics_process(delta: float) -> void:
@@ -21,6 +23,7 @@ func _process(_delta: float) -> void:
 
 
 func bouncing(collision: KinematicCollision2D) -> void:
+	player_unmount(player)
 	$WallCollisionNose.disabled = true
 	$WallCollisionHilt.disabled = true
 	$EnvironmentScan.set_deferred("monitoring", false)
@@ -63,4 +66,30 @@ func rocket_explodes(_body: Node2D) -> void:
 
 func hit_enemy(body: Node2D) -> void:
 	body.da_cat_explodes()
-	
+
+
+func player_mount(body: Node2D) -> void:
+	print("premount")
+	if player == null:
+		player = body.get_parent()
+	var rat_is_above = body.position.y < position.y
+	var rocket_is_vertical = direction.y == 0
+	if rat_is_above and rocket_is_vertical:
+		player.position = $PlayerMounter/MountPosition.global_position
+		$PlayerGround/RocketBack.set_deferred("disabled", false)
+		print("mounted")
+		player.call_deferred("reparent", $".")
+		$PlayerMounter/InMount.start()
+
+
+func player_unmount(_body: Node2D) -> void:
+	#print(body.name)
+	if player_mounted:
+		player_mounted = false
+		player.call_deferred("reparent", $".".owner)
+		$PlayerGround/RocketBack.set_deferred("disabled", true)
+		print("unmounted")
+
+
+func can_unmount() -> void:
+	player_mounted = true

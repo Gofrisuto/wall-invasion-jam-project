@@ -168,3 +168,12 @@ func _process(_delta: float) -> void:
 
 func walk_sfx_timer() -> void:
 	has_played_walk_sfx = false
+
+
+func hit_rocket(body: Node2D) -> void:
+	print("premount")
+	var rat_is_above = position.y < body.position.y
+	var rocket_is_vertical = (body.rotation == PI) or (body.rotation == 0)
+	if rat_is_above and rocket_is_vertical:
+		print("mount")
+		$".".call_deferred("reparent", body)
