@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://rtclc7ft4i8b"]
+
+[ext_resource type="Script" uid="uid://cfrxdh2hni701" path="res://Scripts/control_menu.gd" id="1_er4lq"]
+[ext_resource type="Texture2D" uid="uid://daujfa5n84eq8" path="res://Assets/Sprites/UI Sprites/Brickwork.png" id="1_styvj"]
+[ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="2_sr0to"]
+[ext_resource type="Texture2D" uid="uid://bt10ekcbu2oee" path="res://Assets/Sprites/Clean brick.png" id="3_khnog"]
+
+[node name="Credits" type="Control" unique_id=1154304985]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_er4lq")
+
+[node name="Title Screen" type="RichTextLabel" parent="." unique_id=1315915759]
+z_index = 149
+layout_mode = 0
+offset_left = 128.0
+offset_top = 318.99997
+offset_right = 927.0
+offset_bottom = 487.0
+scale = Vector2(1.1740206, 1.1740206)
+theme = ExtResource("2_sr0to")
+theme_type_variation = &"TITLESCREEN"
+bbcode_enabled = true
+text = "Thank you
+for playing our game"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1683306206]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.774748, 1.774748)
+texture = ExtResource("1_styvj")
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=278356308]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 316.0
+offset_right = 123.0
+offset_bottom = 380.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=1059413557]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 316.0
+offset_right = 335.0
+offset_bottom = 380.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=1307679049]
+layout_mode = 0
+offset_left = -96.0
+offset_top = 412.0
+offset_right = 32.0
+offset_bottom = 476.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect5" type="TextureRect" parent="." unique_id=1334206868]
+layout_mode = 0
+offset_left = 115.000015
+offset_top = 413.0
+offset_right = 243.00002
+offset_bottom = 477.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect6" type="TextureRect" parent="." unique_id=386116513]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 316.0
+offset_right = 544.0
+offset_bottom = 380.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect7" type="TextureRect" parent="." unique_id=2040117852]
+layout_mode = 0
+offset_left = 628.0
+offset_top = 316.0
+offset_right = 756.0
+offset_bottom = 380.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect8" type="TextureRect" parent="." unique_id=1327846968]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 412.0
+offset_right = 453.0
+offset_bottom = 476.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect9" type="TextureRect" parent="." unique_id=1942349203]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 413.0
+offset_right = 664.0
+offset_bottom = 477.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect10" type="TextureRect" parent="." unique_id=210205286]
+layout_mode = 0
+offset_left = 829.0
+offset_top = 316.0
+offset_right = 957.0
+offset_bottom = 380.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect11" type="TextureRect" parent="." unique_id=248338582]
+layout_mode = 0
+offset_left = 1041.0
+offset_top = 316.0
+offset_right = 1169.0
+offset_bottom = 380.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect12" type="TextureRect" parent="." unique_id=496590393]
+layout_mode = 0
+offset_left = 738.0
+offset_top = 412.0
+offset_right = 866.0
+offset_bottom = 476.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")
+
+[node name="TextureRect13" type="TextureRect" parent="." unique_id=301447475]
+layout_mode = 0
+offset_left = 949.0
+offset_top = 413.0
+offset_right = 1077.0
+offset_bottom = 477.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("3_khnog")

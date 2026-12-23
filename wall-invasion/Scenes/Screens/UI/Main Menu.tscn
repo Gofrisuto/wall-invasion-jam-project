@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dp5qogdmv3uvh"]
 
+[ext_resource type="Script" uid="uid://dcteg6s2uxyc1" path="res://Scripts/menu.gd" id="1_2rpni"]
 [ext_resource type="Theme" uid="uid://bcb3gt2ext3fh" path="res://Scenes/Screens/UI/Default Theme.tres" id="1_g1wnx"]
 [ext_resource type="PackedScene" uid="uid://ckc47g814urug" path="res://Scenes/Screens/UI/Button.tscn" id="2_g1wnx"]
 [ext_resource type="Script" uid="uid://dm8oc7iyixrth" path="res://Scenes/Screens/UI/Buttons.gd" id="2_qjqct"]
@@ -15,6 +16,7 @@ border_width_bottom = 4
 border_color = Color(0.49411765, 0.49411765, 0.56078434, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=90047984]
+script = ExtResource("1_2rpni")
 
 [node name="Control" type="Control" parent="." unique_id=1465886646]
 layout_mode = 3
@@ -25,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_g1wnx")
 script = ExtResource("2_qjqct")
-game_path = "res://Scenes/Screens/LevelsCurrent/Level1.tscn"
+game_path = "res://FinalLevels/Level1.tscn"
 controls_path = "res://Scenes/Screens/UI/controls.tscn"
 options_path = "res://Scenes/Screens/UI/Options.tscn"
 
@@ -48,7 +50,8 @@ size_flags_vertical = 4
 layout_mode = 2
 theme_type_variation = &"TITLESCREEN"
 bbcode_enabled = true
-text = "Rat Rocket Rider"
+text = "Rat Rocket
+Rider"
 fit_content = true
 autowrap_mode = 0
 
@@ -56,8 +59,10 @@ autowrap_mode = 0
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+text = "press space"
 
 [node name="Options" parent="Control/PanelContainer/VBoxContainer" unique_id=1903871471 instance=ExtResource("2_g1wnx")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -65,12 +70,14 @@ theme = ExtResource("1_g1wnx")
 text = "Options"
 
 [node name="Controls" parent="Control/PanelContainer/VBoxContainer" unique_id=1239094331 instance=ExtResource("2_g1wnx")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Controls"
 
 [node name="Exit" parent="Control/PanelContainer/VBoxContainer" unique_id=2087607798 instance=ExtResource("2_g1wnx")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -90,27 +97,38 @@ stretch_mode = 5
 
 [node name="TextureRect2" type="TextureRect" parent="Control" unique_id=1705123762]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 169.0
-offset_right = 127.0
-offset_bottom = 233.0
+offset_left = -4.0
+offset_top = 189.0
+offset_right = 124.0
+offset_bottom = 253.0
+scale = Vector2(1.663, 1.6)
 texture = ExtResource("5_2rpni")
 
-[node name="TextureRect3" type="TextureRect" parent="Control" unique_id=1906624768]
+[node name="TextureRect3" type="TextureRect" parent="Control" unique_id=811098443]
 layout_mode = 0
-offset_left = 322.0
-offset_top = 172.0
-offset_right = 450.0
-offset_bottom = 236.0
+offset_left = 208.00002
+offset_top = 189.0
+offset_right = 336.0
+offset_bottom = 253.0
+scale = Vector2(1.663, 1.6)
 texture = ExtResource("5_2rpni")
 
-[node name="TextureRect4" type="TextureRect" parent="Control" unique_id=943523205]
+[node name="TextureRect4" type="TextureRect" parent="Control" unique_id=822684966]
 layout_mode = 0
-offset_left = 503.00003
-offset_top = 167.0
-offset_right = 631.0
-offset_bottom = 231.0
-scale = Vector2(1.11, 1.11)
+offset_left = -95.0
+offset_top = 285.0
+offset_right = 33.0
+offset_bottom = 349.0
+scale = Vector2(1.663, 1.6)
+texture = ExtResource("5_2rpni")
+
+[node name="TextureRect5" type="TextureRect" parent="Control" unique_id=964591051]
+layout_mode = 0
+offset_left = 116.000015
+offset_top = 286.0
+offset_right = 244.00002
+offset_bottom = 350.0
+scale = Vector2(1.663, 1.6)
 texture = ExtResource("5_2rpni")
 
 [connection signal="pressed" from="Control/PanelContainer/VBoxContainer/Play" to="Control" method="_on_play_pressed"]

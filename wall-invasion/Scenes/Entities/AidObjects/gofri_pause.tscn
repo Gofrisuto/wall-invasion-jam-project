@@ -34,10 +34,10 @@ anchor_left = 0.5
 anchor_top = 0.842
 anchor_right = 0.5
 anchor_bottom = 0.842
-offset_left = -48.0
-offset_top = -15.5
-offset_right = 48.0
-offset_bottom = 15.5
+offset_left = -118.0
+offset_top = -16.0
+offset_right = 118.0
+offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_5x7nt")
@@ -46,7 +46,7 @@ theme_override_colors/font_color = Color(0.6117647, 0.09803922, 0.09803922, 1)
 theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "Main Menu"
+theme_override_font_sizes/font_size = 20
+text = "Shift -> main menu"
 
 [connection signal="pressed" from="TextureRect/Main Menu" to="." method="to_main_menu"]

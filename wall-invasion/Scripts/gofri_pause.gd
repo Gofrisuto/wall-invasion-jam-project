@@ -12,6 +12,13 @@ func _ready() -> void:
 	$"TextureRect/Main Menu".disabled = true
 	get_tree().paused = false
 
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("slow_down") and get_tree().paused:
+		get_tree().paused = false
+		visible = false
+		to_main_menu()
+
 func _input(_event: InputEvent) -> void:
 	if  Input.is_action_just_pressed("Pause"):
 		var is_paused: bool = not get_tree().paused

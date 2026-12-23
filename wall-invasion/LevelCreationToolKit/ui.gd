@@ -27,6 +27,7 @@ func after_restart() -> void:
 
 
 func restart(path: String, time: float) -> void:
+	print("restart called")
 	$RestartAnimation.visible = true
 	var tween = get_tree().create_tween()
 	tween.finished.connect(restart_finished.bind(path))

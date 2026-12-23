@@ -9,14 +9,19 @@
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="7_mnqo1"]
 [ext_resource type="PackedScene" uid="uid://d715y0j04i" path="res://LevelCreationToolKit/ui.tscn" id="8_x2lsx"]
 [ext_resource type="PackedScene" uid="uid://dsqntjud3mm6o" path="res://LevelCreationToolKit/end.tscn" id="9_e6fd1"]
+[ext_resource type="Texture2D" uid="uid://daujfa5n84eq8" path="res://Assets/Sprites/UI Sprites/Brickwork.png" id="10_bbdqt"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7aulr"]
 distance = -224.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbdqt"]
+size = Vector2(20, 184.5)
 
 [node name="Node2D" type="Node2D" unique_id=127604156 node_paths=PackedStringArray("start")]
 script = ExtResource("1_7aulr")
 start = NodePath("Start")
 path_to_itself = "res://FinalLevels/Level2.tscn"
+is_tutorial = true
 
 [node name="BackGroundBricks" parent="." unique_id=290586695 instance=ExtResource("2_bbdqt")]
 
@@ -49,7 +54,6 @@ position = Vector2(-543, 9)
 speed = 120
 
 [node name="UI" parent="." unique_id=1447512991 node_paths=PackedStringArray("player") instance=ExtResource("8_x2lsx")]
-BounceSpriteScene = null
 player = NodePath("../CreatureRat")
 
 [node name="End" parent="." unique_id=108802965 instance=ExtResource("9_e6fd1")]
@@ -57,7 +61,186 @@ position = Vector2(587, -3)
 next_scene_path = "res://FinalLevels/Level3.tscn"
 
 [node name="WorldBorder" type="Area2D" parent="." unique_id=1509415427]
+z_index = 227
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=1471766128]
 shape = SubResource("WorldBoundaryShape2D_7aulr")
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=64520607]
+
+[node name="Background" type="Sprite2D" parent="Backgrounds" unique_id=1199501906]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+texture = ExtResource("10_bbdqt")
+
+[node name="Background2" type="Sprite2D" parent="Backgrounds" unique_id=41045534]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(256, 0)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+
+[node name="Background3" type="Sprite2D" parent="Backgrounds" unique_id=74488718]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(0, -256)
+texture = ExtResource("10_bbdqt")
+flip_v = true
+
+[node name="Background4" type="Sprite2D" parent="Backgrounds" unique_id=1209031356]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(256, -256)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+flip_v = true
+
+[node name="Background5" type="Sprite2D" parent="Backgrounds" unique_id=774492317]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-512, 0)
+texture = ExtResource("10_bbdqt")
+
+[node name="Background6" type="Sprite2D" parent="Backgrounds" unique_id=1047278006]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-256, 0)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+
+[node name="Background7" type="Sprite2D" parent="Backgrounds" unique_id=1908072096]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-512, -256)
+texture = ExtResource("10_bbdqt")
+flip_v = true
+
+[node name="Background8" type="Sprite2D" parent="Backgrounds" unique_id=585856480]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-256, -256)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+flip_v = true
+
+[node name="Background9" type="Sprite2D" parent="Backgrounds" unique_id=532859983]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(0, 512)
+texture = ExtResource("10_bbdqt")
+
+[node name="Background10" type="Sprite2D" parent="Backgrounds" unique_id=523455699]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(256, 512)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+
+[node name="Background11" type="Sprite2D" parent="Backgrounds" unique_id=1007903084]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(0, 256)
+texture = ExtResource("10_bbdqt")
+flip_v = true
+
+[node name="Background12" type="Sprite2D" parent="Backgrounds" unique_id=772489410]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(256, 256)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+flip_v = true
+
+[node name="Background17" type="Sprite2D" parent="Backgrounds" unique_id=468371851]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(512, 0)
+texture = ExtResource("10_bbdqt")
+
+[node name="Background18" type="Sprite2D" parent="Backgrounds" unique_id=1814742497]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(768, 0)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+
+[node name="Background19" type="Sprite2D" parent="Backgrounds" unique_id=540479290]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(512, -256)
+texture = ExtResource("10_bbdqt")
+flip_v = true
+
+[node name="Background20" type="Sprite2D" parent="Backgrounds" unique_id=559232767]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(768, -256)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+flip_v = true
+
+[node name="Background21" type="Sprite2D" parent="Backgrounds" unique_id=867337675]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(512, 512)
+texture = ExtResource("10_bbdqt")
+
+[node name="Background22" type="Sprite2D" parent="Backgrounds" unique_id=876074399]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(768, 512)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+
+[node name="Background23" type="Sprite2D" parent="Backgrounds" unique_id=1205288996]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(512, 256)
+texture = ExtResource("10_bbdqt")
+flip_v = true
+
+[node name="Background24" type="Sprite2D" parent="Backgrounds" unique_id=311201355]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(768, 256)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+flip_v = true
+
+[node name="Background13" type="Sprite2D" parent="Backgrounds" unique_id=858200528]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-512, 512)
+texture = ExtResource("10_bbdqt")
+
+[node name="Background14" type="Sprite2D" parent="Backgrounds" unique_id=1696528743]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-256, 512)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+
+[node name="Background15" type="Sprite2D" parent="Backgrounds" unique_id=654954882]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-512, 256)
+texture = ExtResource("10_bbdqt")
+flip_v = true
+
+[node name="Background16" type="Sprite2D" parent="Backgrounds" unique_id=1280128380]
+modulate = Color(0.31215024, 0.3121503, 0.31215027, 1)
+z_index = -551
+position = Vector2(-256, 256)
+texture = ExtResource("10_bbdqt")
+flip_h = true
+flip_v = true
+
+[node name="Edges" type="StaticBody2D" parent="Backgrounds" unique_id=220899120]
+collision_layer = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Backgrounds/Edges" unique_id=279983862]
+position = Vector2(-586, -28.75)
+shape = SubResource("RectangleShape2D_bbdqt")
+
+[connection signal="body_entered" from="WorldBorder" to="." method="restart"]

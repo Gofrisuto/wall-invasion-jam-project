@@ -15,6 +15,7 @@ BounceSpriteScene = ExtResource("5_govgo")
 z_index = 10
 
 [node name="GofriPause" parent="." unique_id=513257415 instance=ExtResource("2_xevdj")]
+z_index = 100
 
 [node name="Control" type="Control" parent="." unique_id=1148152696]
 layout_mode = 3

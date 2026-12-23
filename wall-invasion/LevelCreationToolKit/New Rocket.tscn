@@ -162,7 +162,7 @@ rotation = -1.5707964
 shape = SubResource("RectangleShape2D_e0rvi")
 
 [node name="InMount" type="Timer" parent="Vizelvalaszto/PlayerMounter" unique_id=1159815998]
-wait_time = 0.5
+wait_time = 0.1
 one_shot = true
 
 [node name="MountPosition" type="Node2D" parent="Vizelvalaszto/PlayerMounter" unique_id=1227982402]
@@ -172,6 +172,7 @@ position = Vector2(2, -23)
 
 [node name="ExplosionSfx" type="AudioStreamPlayer" parent="Sfx" unique_id=1194022905]
 stream = ExtResource("4_e0rvi")
+volume_db = 11.54
 pitch_scale = 0.5
 
 [connection signal="body_entered" from="EnemyScan" to="." method="hit_enemy"]

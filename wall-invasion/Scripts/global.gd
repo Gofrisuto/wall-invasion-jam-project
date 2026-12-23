@@ -11,7 +11,7 @@ var was_menu := false
 var was_tutorial := false
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if get_tree().paused:
 		$Music.volume_db = pause_music_volume
 	else:

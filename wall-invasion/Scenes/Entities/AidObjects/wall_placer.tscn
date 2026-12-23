@@ -3,12 +3,18 @@
 [ext_resource type="Script" uid="uid://dioj0sj2jgfni" path="res://Scripts/wall_placer.gd" id="1_j1553"]
 [ext_resource type="PackedScene" uid="uid://connf6hgycac1" path="res://Scenes/Entities/AidObjects/ghost_wall.tscn" id="2_jmsa6"]
 [ext_resource type="Script" uid="uid://bs6cth2v7fm58" path="res://Scripts/circle.gd" id="3_ntt5t"]
+[ext_resource type="AudioStream" uid="uid://byk8ldybvo8xf" path="res://Assets/Sfx/toggle_wall_placement.wav" id="4_oplf4"]
+[ext_resource type="AudioStream" uid="uid://b71a8ax282wjh" path="res://Assets/Sfx/place_wall.wav" id="5_jbgx1"]
+[ext_resource type="AudioStream" uid="uid://ce80if1djj8k8" path="res://Assets/Sfx/pick_up_wall.wav" id="6_h06jg"]
+[ext_resource type="AudioStream" uid="uid://bq6i6p7l6swy7" path="res://Assets/Sfx/outa_walls.wav" id="7_jenk3"]
 
 [node name="WallPlacer" type="Node2D" unique_id=1429122691]
 visible = false
+z_index = 1482
 script = ExtResource("1_j1553")
 radius = 100.0
 circle_color = Color(0, 1, 1, 0.501961)
+filled = null
 edge_size = 3.0
 
 [node name="GhostWall" parent="." unique_id=1468124663 instance=ExtResource("2_jmsa6")]
@@ -18,3 +24,17 @@ rotate_per_scroll = 45.0
 [node name="Circle" type="Node2D" parent="." unique_id=2099858082]
 z_index = -1135
 script = ExtResource("3_ntt5t")
+
+[node name="MenuSfx" type="AudioStreamPlayer" parent="." unique_id=1275373556]
+stream = ExtResource("4_oplf4")
+volume_db = -20.0
+
+[node name="WallPlaceSfx" type="AudioStreamPlayer" parent="." unique_id=975168455]
+stream = ExtResource("5_jbgx1")
+
+[node name="PickUpSfx" type="AudioStreamPlayer" parent="." unique_id=362058256]
+stream = ExtResource("6_h06jg")
+
+[node name="OutaWalls" type="AudioStreamPlayer" parent="." unique_id=284976743]
+stream = ExtResource("7_jenk3")
+volume_db = -19.074

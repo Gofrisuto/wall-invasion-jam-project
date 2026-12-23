@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d4eesvn7lr1ve" path="res://Scripts/Barrier.gd" id="1_5qi4r"]
 [ext_resource type="Texture2D" uid="uid://bmxnvq6a2h75y" path="res://Assets/Sprites/Barrier Animation V4.png" id="2_766dp"]
 [ext_resource type="Texture2D" uid="uid://dfsneefc3vsdl" path="res://Assets/Sprites/Barrier dies V2.png" id="3_qqe57"]
+[ext_resource type="AudioStream" uid="uid://c4diyr2bxluuh" path="res://Assets/Sfx/barrier_turn_off.wav" id="4_bmh0l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5uokr"]
 size = Vector2(62, 8)
@@ -238,3 +239,8 @@ metadata/_edit_lock_ = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1755679591]
 root_node = NodePath("../AnimatedSprite2D")
 libraries/ = SubResource("AnimationLibrary_766dp")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=7571145]
+stream = ExtResource("4_bmh0l")
+volume_db = -10.0
+pitch_scale = 1.7

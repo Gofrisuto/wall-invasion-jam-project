@@ -83,8 +83,8 @@ func player_mount(body: Node2D) -> void:
 
 
 func player_unmount(_body: Node2D) -> void:
-	#print(body.name)
-	if player_mounted or direction.y != 0:
+	#print(_body.name)
+	if (player_mounted or direction.y != 0) and player != null:
 		player_mounted = false
 		player.call_deferred("reparent", $".".owner)
 		$Vizelvalaszto/PlayerMounter/PlayerGround/RocketBack.set_deferred("disabled", true)

@@ -62,6 +62,8 @@ func camera_zoom(zoom_in: bool) -> void:
 
 func enter_wall_placement() -> void:
 	move_ghost_wall()
+	$MenuSfx.pitch_scale = 1
+	$MenuSfx.play()
 	camera_zoom(true)
 	is_in_wall_placer =  true
 	$".".visible =       true
@@ -82,12 +84,16 @@ func wall_placement() -> void:
 			can_place_wall = $"..".walls > 0 and $GhostWall.correct_place
 			
 			if can_place_wall:
+				$WallPlaceSfx.play()
 				bounce_wall_container.add_child($GhostWall.placed_wall())
 				$"..".walls -= 1
 				exit_wall_placement()
+			elif $"..".walls <= 0:
+				$OutaWalls.play()
 		else:
 			for wall in overlapping_walls:
 				wall.queue_free()
+			$PickUpSfx.play()
 			$"..".walls += overlapping_walls.size()
 			exit_wall_placement()
 
@@ -108,6 +114,8 @@ func _process(_delta: float) -> void:
 		move_ghost_wall()
 		wall_placement()
 		if Input.is_action_just_pressed("toggle_wall_placing"):
+			$MenuSfx.pitch_scale = 0.7
+			$MenuSfx.play()
 			exit_wall_placement()
 	else:
 		if Input.is_action_just_pressed("toggle_wall_placing"):

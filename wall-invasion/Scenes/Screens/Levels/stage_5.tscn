@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://chryq30kbqqa3" path="res://LevelCreationToolKit/Creature's rat.tscn" id="1_62jc0"]
 [ext_resource type="Script" uid="uid://d4joqemh774vf" path="res://Scripts/level.gd" id="1_64u1v"]
 [ext_resource type="PackedScene" uid="uid://dhegc22x0rpx0" path="res://LevelCreationToolKit/New Rocket.tscn" id="2_ov308"]
-[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://Scenes/Entities/bounce_wall.tscn" id="4_yprbf"]
+[ext_resource type="PackedScene" uid="uid://dnc4466f65qr0" path="res://LevelCreationToolKit/bounce_wall.tscn" id="4_yprbf"]
 [ext_resource type="PackedScene" uid="uid://cblwpidxt16yg" path="res://Scenes/Screens/UI/rocket_alert.tscn" id="5_ov308"]
 [ext_resource type="PackedScene" uid="uid://csm6vsn6olpqw" path="res://LevelCreationToolKit/base_cat.tscn" id="6_auphv"]
 [ext_resource type="PackedScene" uid="uid://dgg7eorkp60ui" path="res://LevelCreationToolKit/small_bricks.tscn" id="7_a48al"]

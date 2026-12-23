@@ -4,7 +4,8 @@
 [ext_resource type="AudioStream" uid="uid://cx2kqqwslndta" path="res://Assets/Sfx/walk_sfx.wav" id="2_4wyn3"]
 [ext_resource type="Texture2D" uid="uid://2cg2u2b7neud" path="res://Assets/Sprites/Rat Sprite Sheet.png" id="2_npuid"]
 [ext_resource type="PackedScene" uid="uid://b80rem5wdipxp" path="res://Scenes/Entities/AidObjects/wall_placer.tscn" id="3_cy18v"]
-[ext_resource type="AudioStream" uid="uid://yuprsfhbbbom" path="res://Assets/Sfx/explosion_placeholder.wav" id="3_q17fd"]
+[ext_resource type="AudioStream" uid="uid://cskkpkbo2enc" path="res://Assets/Sfx/actual_walk_sfx.wav" id="4_53vt4"]
+[ext_resource type="AudioStream" uid="uid://cnb7jo1agx8g2" path="res://Assets/Sfx/jump_sfx.wav" id="5_dkae7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7jh0y"]
 atlas = ExtResource("2_npuid")
@@ -241,12 +242,12 @@ stream = ExtResource("2_4wyn3")
 max_polyphony = 3
 
 [node name="JumpSfx" type="AudioStreamPlayer" parent="Sfx" unique_id=2125791228]
-stream = ExtResource("3_q17fd")
-volume_db = -36.935
+stream = ExtResource("5_dkae7")
+pitch_scale = 1.7
 
 [node name="LandSfx" type="AudioStreamPlayer" parent="Sfx" unique_id=1236306207]
-stream = ExtResource("3_q17fd")
-volume_db = -80.0
+stream = ExtResource("4_53vt4")
+volume_db = 6.288
 
 [node name="MountChecked" type="StaticBody2D" parent="." unique_id=85056316]
 collision_layer = 128

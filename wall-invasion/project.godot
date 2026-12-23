@@ -14,8 +14,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="wall invasion"
-run/main_scene="uid://ejwa8rtbjd21"
+config/name="Rat Rocket Rider"
+run/main_scene="uid://dp5qogdmv3uvh"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://Scripts/icon.svg"
 
@@ -26,7 +26,7 @@ Global="*uid://4a320w58av8y"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="ignore"
 
 [dotnet]
 

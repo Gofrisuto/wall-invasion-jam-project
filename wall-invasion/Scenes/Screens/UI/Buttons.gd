@@ -6,6 +6,13 @@ extends Control
 @export var options_path: String
 
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("jump"):
+		print("what")
+		get_tree().change_scene_to_file(game_path)
+		
+
+
 func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file(game_path)
 
